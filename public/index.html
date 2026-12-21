@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Learn the Hindi letters</title>
+<meta name="description" content="Free Hindi alphabet lessons for children. Hear each letter, trace it, see a picture word and play a short quiz.">
+<meta name="theme-color" content="#ffc526" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#3a1030" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Learn the Hindi letters">
+<meta property="og:description" content="Hear, trace and play with the Hindi alphabet.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face { font-family: 'Baloo 2'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/baloo2-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Baloo 2'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/baloo2-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Baloo 2'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/baloo2-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Baloo 2'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/baloo2-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Mukta'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/mukta-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Mukta'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/mukta-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root{color-scheme:light dark;
+--sun:light-dark(#ffc526,#3a1030);--ink:light-dark(#43102f,#ffeccb);--card:light-dark(#fff,#571b47);
+--pink:light-dark(#d81e63,#ff6d9f);--onpink:light-dark(#fff,#350a28);--teal:light-dark(#00707a,#5fd6d6);--onteal:light-dark(#fff,#06282c);
+--guide:light-dark(#f3dbe5,#7b3a68);--deep:light-dark(#43102f,#240820);--ondeep:#ffeccb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sun);color:var(--ink);font:500 17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(5vw,16px)}
+.in{max-width:1080px;margin:auto}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:21px}
+p{margin:.4em 0;max-width:66ch}
+[lang=hi]{font-family:Mukta,"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif;font-weight:600}
+button{font:inherit;font-weight:700;color:inherit;border:0;cursor:pointer;min-height:48px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn{background:var(--teal);color:var(--onteal);border-radius:99px;padding:8px 22px}
+.btn.go{background:var(--pink);color:var(--onpink)}
+.btn.soft{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick{display:flex;gap:8px;overflow-x:auto;padding:14px 4px 10px;scrollbar-width:thin}
+.pick button{flex:none;background:transparent;border-radius:99px;padding:6px 16px;box-shadow:inset 0 0 0 2px var(--ink)}
+.pick button[aria-current]{background:var(--ink);color:var(--sun)}
+.line{position:relative;display:flex;justify-content:space-around;gap:6px;margin:16px calc(50% - 50vw) 0;padding:0 max(4vw,10px)}
+.line::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--ink)}
+.line button{position:relative;margin-top:26px;flex:0 1 112px;height:clamp(72px,14vw,104px);background:var(--card);border-radius:10px;font-size:clamp(34px,7vw,56px);line-height:1;padding:6px 0 0;transform-origin:50% -26px;transition:transform .25s}
+.line button:nth-child(odd){transform:rotate(-2.5deg)}.line button:nth-child(even){transform:rotate(2deg)}
+.line button::before{content:"";position:absolute;left:50%;top:-26px;width:12px;height:36px;margin-left:-6px;border-radius:3px;background:var(--teal)}
+.line button[aria-current]{background:var(--pink);color:var(--onpink);transform:none}
+.line button.seen::after{content:"";position:absolute;right:8px;bottom:8px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.card{background:var(--card);border-radius:22px;padding:clamp(16px,2.4vw,28px)}
+.stage>.card{display:flex;flex-direction:column;justify-content:space-evenly}
+.say{display:flex;gap:18px;align-items:center}
+#big{font-size:clamp(104px,15vw,168px);line-height:1.15;color:var(--pink);background:none;padding:0 6px;flex:none}
+#rom{font-size:40px;font-weight:700;line-height:1.1}
+.word{display:flex;gap:16px;align-items:center;margin:14px 0 18px;padding-top:16px;border-top:3px solid var(--guide)}
+.pic{font-size:72px;line-height:1.1;flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#hw{font-size:36px;line-height:1.25}#hw b{color:var(--pink)}
+.pad{display:flex;flex-direction:column;gap:12px}
+canvas{display:block;width:100%;aspect-ratio:1.25;border-radius:14px;touch-action:none;cursor:crosshair;background:var(--card);box-shadow:inset 0 0 0 3px var(--guide)}
+.bar{height:14px;border-radius:9px;background:var(--guide);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.next{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.tip{background:var(--pink);color:var(--onpink)}
+.tip p{font-size:clamp(19px,2.4vw,24px);line-height:1.35;margin:0}
+.quiz{text-align:center}.quiz p{margin-inline:auto}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:640px;margin:18px auto}
+.opts button{background:var(--guide);border-radius:16px;font-size:clamp(36px,9vw,60px);line-height:1.2;height:clamp(84px,18vw,120px);padding:6px 0 0}
+.opts .yes{background:var(--teal);color:var(--onteal)}.opts .no{opacity:.35}
+#qpic{display:block;margin:10px auto;background:none;min-height:96px;line-height:1.1}
+#msg{min-height:1.6em;font-weight:700;font-size:20px}
+.chart{display:grid;gap:22px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:20px}
+.chart h3{margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.chart svg{width:24px;height:24px;fill:var(--sun)}:root .chart svg{fill:#ffc526}
+.chart div{display:flex;flex-wrap:wrap;gap:6px}
+.chart button{background:#ffffff1c;border-radius:10px;width:56px;height:68px;padding:4px 0;font-size:28px;line-height:1.15}
+.chart small{display:block;font:500 14px/1.2 "Baloo 2",sans-serif}
+.deep{background:var(--deep);color:var(--ondeep)}
+.notes{display:grid;gap:14px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:16px}
+.fine{font-size:15px}a{color:inherit}
+@media(max-width:680px){.stage{grid-template-columns:minmax(0,1fr)}.pic{font-size:60px}.next .btn{padding:8px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:26px"><div class="in">
+<h1>Learn the Hindi letters</h1>
+<p>Hindi letters hang from a line, like washing. Tap one to hear it, then trace it.</p>
+<nav class="pick" id="pick" aria-label="Lessons"></nav>
+<div class="line" id="line"></div>
+
+<section id="learn">
+<div class="stage">
+<div class="card">
+<div class="say"><button id="big" lang="hi" aria-label="Hear the letter"></button><div><div id="rom"></div><p id="hint"></p></div></div>
+<div class="word"><div class="pic" id="pic" aria-hidden="true"></div><div><div id="hw" lang="hi"></div><div id="hr"></div><p id="inside" class="fine" hidden>The letter is inside this word, not at the start.</p></div></div>
+<div class="row"><button class="btn" id="hearL">Hear the letter</button><button class="btn" id="hearW">Hear the word</button></div>
+<p id="mute" class="fine" hidden>No recording for this one yet. Ask someone who speaks Hindi to say it for you.</p>
+</div>
+<div class="card pad">
+<div class="row" style="justify-content:space-between"><h3>Trace it</h3><button class="btn soft" id="clear">Start again</button></div>
+<canvas id="cv" role="img" aria-label="Tracing pad"></canvas>
+<div class="bar"><i id="fill"></i></div>
+<div id="tmsg" aria-live="polite"></div>
+</div>
+</div>
+<div class="next"><button class="btn soft" id="prev">Back</button><button class="btn go" id="next">Next letter</button></div>
+</section>
+
+<section id="quiz" class="card quiz" style="margin-top:24px" hidden>
+<h2 id="qh"></h2>
+<button id="qpic" class="pic"></button>
+<p id="qt"></p>
+<div class="opts" id="opts"></div>
+<div id="msg" aria-live="polite"></div>
+<div class="row" style="justify-content:center;margin-top:8px"><button class="btn soft" id="qback">Back to the letters</button><button class="btn go" id="qnext" hidden></button></div>
+</section>
+</div></header>
+
+<section class="band tip"><div class="in"><p id="tip"></p></div></section>
+
+<section class="band deep"><div class="in">
+<h2>All the letters</h2>
+<p id="stars"></p>
+<div class="chart" id="chart"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>For parents and teachers</h2>
+<div class="notes">
+<div><h3>Take it slowly</h3><p>One lesson has four to six letters. That is plenty for a sitting of about ten minutes. Go over the last lesson before starting a new one.</p></div>
+<div><h3>Say it aloud together</h3><p>Every plain consonant carries a small “a” sound, so क is “ka”, not “kay”. Repeat each letter after the speaker, then say the picture word.</p></div>
+<div><h3>Write it on paper too</h3><p>The usual habit is to write the body of a letter first, from left to right, and draw the top line last. The tracing pad checks the shape, not the order of the strokes.</p></div>
+<div><h3>What comes next</h3><p>After the letters come matras, the small signs that add a vowel to a consonant: क with आ becomes का. You will spot them in the picture words here.</p></div>
+</div>
+<p class="fine">The voices are real people, from the University of Texas at Austin: letters from <a href="https://hindi.la.utexas.edu/resources/pronouncing-the-hindi-alphabet/">Pronouncing the Hindi Alphabet</a> by Mansi Bajaj, words from <a href="https://hindi.la.utexas.edu/resources/glossaries-alive/">Glossaries Alive</a> and <a href="https://hindi.la.utexas.edu/resources/spoken-thesaurus/">A Spoken Thesaurus</a> by Rupert Snell and Neha Ladha. All are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and were cut into single letters and words here. Seven letters and 13 words were recorded for this page. English sound hints are only close matches. Stars are kept on this device only.</p>
+</div></section>
+
+<script src="letters.js"></script>
+<script src="clips.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='hindi-letters-v1';
+let S={l:0,i:0,seen:{},stars:{}},Q=null;
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const L=()=>LESSONS[S.l],cur=()=>L().letters[S.i];
+const star='<svg viewBox="0 0 24 24" role="img" aria-label="Star earned"><path d="M12 1.5l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 18.1l-6.6 3.7 1.5-7.4L1.300 9.300l7.500-.9z"/></svg>';
+
+const au=new Audio();
+const urls={},clip=n=>urls[n]??=URL.createObjectURL(new Blob([Uint8Array.from(atob(CLIPS[n]),c=>c.charCodeAt(0))],{type:'audio/mpeg'}));
+/* some letters or words have no recording: play the other one, or stay quiet if both are missing */
+const hasL=(l,i)=>!!CLIPS[`${l+1}-${i+1}-l`];
+const hasW=(l,i)=>!!CLIPS[`${l+1}-${i+1}-w`];
+const play=(l,i,k)=>{if(k==='l'&&!hasL(l,i))k='w';else if(k==='w'&&!hasW(l,i))k='l';if(!CLIPS[`${l+1}-${i+1}-${k}`])return au.pause();au.src=clip(`${l+1}-${i+1}-${k}`);au.play().catch(()=>{})};
+
+/* tracing pad: compares the child's strokes with the printed letter */
+const cv=$('cv'),cx=cv.getContext('2d'),ink=document.createElement('canvas'),ix=ink.getContext('2d',{willReadFrequently:true}),
+ mask=document.createElement('canvas'),mx=mask.getContext('2d',{willReadFrequently:true});
+let W=0,H=0,last=null,done=false,dirty=false,need=[];
+const col=n=>{const p=document.createElement('i');p.style.color=`var(${n})`;cv.after(p);const c=getComputedStyle(p).color;p.remove();return c};
+function drawPad(){
+ cx.clearRect(0,0,W,H);
+ cx.drawImage(mask,0,0);cx.globalCompositeOperation='source-in';cx.fillStyle=col('--guide');cx.fillRect(0,0,W,H);
+ cx.globalCompositeOperation='source-over';cx.drawImage(ink,0,0)}
+function resetPad(){
+ const r=cv.clientWidth;if(!r)return;
+ W=Math.round(r*1.5);H=Math.round(W/1.25);
+ for(const c of[cv,ink,mask]){c.width=W;c.height=H}
+ const ch=cur()[0];let f=H*.8;
+ const font=()=>mx.font=`600 ${f}px Mukta,"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif`;font();
+ let m=mx.measureText(ch);
+ const k=Math.min(1.25,W*.84/(m.actualBoundingBoxLeft+m.actualBoundingBoxRight),H*.8/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent));
+ f*=k;font();m=mx.measureText(ch);
+ mx.fillText(ch,(W-m.actualBoundingBoxRight+m.actualBoundingBoxLeft)/2,(H+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+ const d=mx.getImageData(0,0,W,H).data;need=[];
+ for(let y=2;y<H;y+=5)for(let x=2;x<W;x+=5)if(d[(y*W+x)*4+3]>128)need.push((y*W+x)*4+3);
+ done=dirty=false;last=null;$('fill').style.width=0;$('tmsg').textContent='Use a finger, pen or mouse. Cover the whole letter.';drawPad()}
+const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+function stroke(e){const p=at(e);ix.strokeStyle=col('--pink');ix.lineWidth=H*.085;ix.lineCap=ix.lineJoin='round';
+ ix.beginPath();ix.moveTo(...(last||p));ix.lineTo(p[0]+.1,p[1]);ix.stroke();last=p;dirty=true;drawPad()}
+function check(){
+ last=null;if(!need.length||done||!dirty)return;
+ const d=ix.getImageData(0,0,W,H).data;let hit=0,tot=0;
+ for(const n of need)if(d[n]>100)hit++;
+ for(let y=2;y<H;y+=5)for(let x=2;x<W;x+=5)if(d[(y*W+x)*4+3]>100)tot++;
+ const c=hit/need.length,messy=tot>need.length*2.4;
+ $('fill').style.width=Math.min(100,c/.85*100)+'%';
+ if(messy)$('tmsg').textContent='Lots of colour! Tap Start again and stay close to the letter.';
+ else if(c>=.85){done=true;$('tmsg').textContent='Well done! शाबाश! (shaa-baash)';play(S.l,S.i,'l')}
+ else $('tmsg').textContent=c>.5?'Nearly there. Fill the pale parts.':'Good start. Keep going.'}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}last=null;stroke(e)});
+cv.addEventListener('pointermove',e=>{if(last)stroke(e)});
+for(const t of['pointerup','pointercancel'])cv.addEventListener(t,check);
+
+function nav(){
+ $('pick').innerHTML=LESSONS.map((l,n)=>`<button data-l="${n}" ${n===S.l?'aria-current="true"':''}>${n+1}. ${l.name}${S.stars[n]?' ★':''}</button>`).join('');
+ const b=$('pick').children[S.l];$('pick').scrollLeft=b.offsetLeft-$('pick').offsetLeft-20;
+ $('line').innerHTML=L().letters.map((r,n)=>`<button lang="hi" data-i="${n}" aria-label="${r[0]}, ${r[1]}" class="${S.seen[r[0]]?'seen':''}" ${!Q&&n===S.i?'aria-current="true"':''}>${r[0]}</button>`).join('');
+ $('tip').textContent=L().tip;
+ const s=Object.keys(S.stars).length;$('stars').textContent=(s?`You have ${s} of ${LESSONS.length} stars. `:'Finish a quiz to earn a star. ')+'Tap any letter to jump to it.';
+ $('chart').innerHTML=LESSONS.map((l,a)=>`<section><h3>${l.name}${S.stars[a]?star:''}</h3><div>${l.letters.map((r,b)=>`<button lang="hi" data-l="${a}" data-i="${b}">${r[0]}<small>${r[1]}</small></button>`).join('')}</div></section>`).join('')}
+function show(sound){
+ Q=null;$('quiz').hidden=true;$('learn').hidden=false;
+ const r=cur();S.seen[r[0]]=1;save();nav();
+ $('big').textContent=r[0];$('rom').textContent=r[1];$('hint').textContent=r[2];$('pic').textContent=r[6];$('hearL').hidden=!hasL(S.l,S.i);$('hearW').hidden=!hasW(S.l,S.i);$('mute').hidden=hasL(S.l,S.i)||hasW(S.l,S.i);
+ $('hw').textContent=r[3];$('hr').textContent=`${r[4]}, ${r[5]}`;$('inside').hidden=!r[7];$('inside').textContent=r[7]===2?'Listen for this sound where the dot is.':'The letter is inside this word, not at the start.';
+ cv.setAttribute('aria-label','Tracing pad for '+r[0]);
+ $('prev').style.visibility=S.i||S.l?'visible':'hidden';
+ $('next').textContent=S.i<L().letters.length-1?'Next letter':'Play the quiz';
+ resetPad();if(sound)play(S.l,S.i,'l')}
+function go(l,i,sound){S.l=l;S.i=i;const h='#lesson-'+(l+1);if(location.hash!==h)history.replaceState(null,'',h);show(sound)}
+
+/* quiz: each letter once, as a sound or as a picture word */
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function startQuiz(){const n=mix(L().letters.map((_,i)=>i));Q={order:n,at:0,right:0,opts:null,tried:false,ok:false};ask()}
+function ask(){
+ const n=Q.order[Q.at],r=L().letters[n],bySound=(Q.at%2===0||r[7]===2)&&hasL(S.l,n);
+ Q.sound=bySound;Q.tried=false;Q.ok=false;
+ const twin={'श':'ष','ष':'श'}[r[0]];
+ Q.opts=mix([n,...mix(L().letters.map((_,i)=>i).filter(i=>i!==n&&L().letters[i][0]!==twin&&(bySound||!r[3].includes(L().letters[i][0])))).slice(0,3)]);
+ paint();if(bySound||hasW(S.l,n))play(S.l,n,bySound?'l':'w')}
+function paint(){
+ const n=Q.order[Q.at],r=L().letters[n];
+ $('learn').hidden=true;$('quiz').hidden=false;nav();
+ $('qh').textContent=`Question ${Q.at+1} of ${Q.order.length}`;
+ $('qpic').innerHTML=Q.sound?'<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="var(--teal)"/><path d="M24 40h12l16-13v42L36 56H24z" fill="var(--onteal)"/><path d="M60 38q8 10 0 20M67 30q14 18 0 36" fill="none" stroke="var(--onteal)" stroke-width="5" stroke-linecap="round"/></svg>':r[6];
+ $('qpic').setAttribute('aria-label','Hear it again');
+ $('qt').textContent=Q.sound?`Which letter says “${r[1]}”? Tap the speaker to hear it again.`:`${r[4]} means ${r[5]}. Which letter ${r[7]?'is inside':'starts'} the word?${hasW(S.l,n)?' Tap the picture to hear it.':''}`;
+ $('opts').innerHTML=Q.opts.map(o=>`<button lang="hi" data-o="${o}">${L().letters[o][0]}</button>`).join('');
+ $('opts').style.gridTemplateColumns=`repeat(${Q.opts.length},minmax(0,1fr))`;$('opts').hidden=false;
+ $('msg').textContent='';$('qnext').hidden=true;$('qback').hidden=false}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||Q.ok)return;const n=Q.order[Q.at],o=+b.dataset.o,r=L().letters;
+ if(o===n){Q.ok=true;if(!Q.tried)Q.right++;b.className='yes';$('msg').textContent=`Yes! ${r[n][0]} as in ${r[n][3]}, ${r[n][5]}.`;play(S.l,n,'w');
+  $('qnext').hidden=false;$('qnext').textContent=Q.at<Q.order.length-1?'Next question':'See how you did';$('qnext').focus({preventScroll:true})}
+ else if(!b.classList.contains('no')){Q.tried=true;b.className='no';$('msg').textContent=`That one is ${r[o][0]}, “${r[o][1]}”. Try again.`;play(S.l,o,'l')}};
+$('qnext').onclick=()=>{
+ if(Q.end)return Q.pass?(S.l<LESSONS.length-1?go(S.l+1,0,true):go(0,0,true)):startQuiz();
+ if(++Q.at<Q.order.length)return ask();
+ const t=Q.order.length;Q.end=true;Q.pass=Q.right>=t-1;
+ if(Q.pass){S.stars[S.l]=1;save()}nav();
+ $('qh').textContent=Q.pass?'You earned a star!':'Good try!';
+ $('qpic').textContent=Q.pass?'⭐':'💪';$('qpic').setAttribute('aria-label','Result');
+ $('qt').textContent=`You got ${Q.right} of ${t} right on the first try.`+(Q.pass?'':` Get ${t-1} to earn the star.`);
+ $('opts').hidden=true;$('msg').textContent=Q.pass&&Object.keys(S.stars).length===LESSONS.length?'You know every letter. शाबाश!':'';
+ $('qnext').hidden=false;$('qnext').textContent=Q.pass?(S.l<LESSONS.length-1?'Next lesson':'Back to lesson 1'):'Try again'};
+$('qpic').onclick=()=>{if(Q&&!Q.end){const n=Q.order[Q.at];if(Q.sound||hasW(S.l,n))play(S.l,n,Q.sound?'l':'w')}};
+$('qback').onclick=()=>show();
+
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.l,0,true)};
+$('line').onclick=e=>{const b=e.target.closest('button');if(b)go(S.l,+b.dataset.i,true)};
+$('chart').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.l,+b.dataset.i,true);scrollTo(0,0)}};
+$('big').onclick=$('hearL').onclick=()=>play(S.l,S.i,'l');$('hearW').onclick=()=>play(S.l,S.i,'w');
+$('clear').onclick=resetPad;
+$('next').onclick=()=>S.i<L().letters.length-1?go(S.l,S.i+1,true):startQuiz();
+$('prev').onclick=()=>S.i?go(S.l,S.i-1,true):go(S.l-1,LESSONS[S.l-1].letters.length-1,true);
+addEventListener('hashchange',()=>{const m=/^#lesson-(\d+)$/.exec(location.hash),n=m&&m[1]-1;if(m&&LESSONS[n]&&n!==S.l)go(n,0)});
+
+function start(d){
+ const m=/^#lesson-(\d+)$/.exec(location.hash);
+ if(m&&LESSONS[m[1]-1]&&m[1]-1!==S.l){S.l=m[1]-1;S.i=0}
+ if(!LESSONS[S.l]||!cur())S.l=S.i=0;
+ if(d&&d.Q&&!d.Q.end&&d.l===S.l){Q=d.Q;Q.ok=false;paint()}else show();
+ let w=0;const ro=new ResizeObserver(()=>{if(cv.clientWidth&&cv.clientWidth!==w){w=cv.clientWidth;resetPad()}});ro.observe(cv);
+ document.fonts?.load('600 80px Mukta','अ').then(()=>{if(!dirty)resetPad()}).catch(()=>{});
+ const recolour=()=>{if(!last)drawPad()};
+ const mo=new MutationObserver(recolour);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',recolour)}
+start();
+}
+</script>
+</body>
+</html>
