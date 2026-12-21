@@ -81,12 +81,43 @@ canvas{display:block;width:100%;aspect-ratio:1.25;border-radius:14px;touch-actio
 .fine{font-size:15px}a{color:inherit}
 @media(max-width:680px){.stage{grid-template-columns:minmax(0,1fr)}.pic{font-size:60px}.next .btn{padding:8px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#who{margin-top:12px}#who:empty{display:none}
+#who .kid{background:transparent;border-radius:99px;padding:6px 18px;box-shadow:inset 0 0 0 2px var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#who .kid[aria-pressed=true]{background:var(--ink);color:var(--sun)}
+#who .par{margin-left:auto;background:none;text-decoration:underline;text-underline-offset:4px;padding:6px 4px}
+#pdlg{width:min(720px,100vw - 20px);max-height:calc(100dvh - 20px);overflow:auto;border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:clamp(18px,4vw,32px)}
+#pdlg::backdrop{background:#240820b3}
+#pdlg .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#pdlg .x{flex:none;background:none;text-decoration:underline;text-underline-offset:4px;padding:0 4px}
+#pdlg h3{margin-top:26px}
+#pdlg label{display:block;font-weight:700;margin-top:14px}
+#pdlg input:not([type=checkbox]){display:block;font:inherit;color:inherit;background:transparent;border:2px solid var(--ink);border-radius:12px;padding:8px 14px;min-height:48px;width:min(100%,300px);margin-top:4px}
+#pdlg input.pin{letter-spacing:.5em;font-size:24px;width:170px}
+#pdlg .tick{display:flex;gap:10px;align-items:center;font-weight:500}#pdlg .tick input{width:24px;height:24px;flex:none;accent-color:var(--teal)}
+#pdlg .row{margin-top:16px}
+#pdlg .err{min-height:1.5em;font-weight:700;color:var(--pink)}
+#pdlg .tabs button{background:transparent;border-radius:99px;padding:6px 18px;box-shadow:inset 0 0 0 2px var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#pdlg .tabs [aria-pressed=true]{background:var(--ink);color:var(--card)}
+#pdlg .sums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:20px 0 0}
+#pdlg .sums dt{font-size:15px}#pdlg .sums dd{margin:0;font-size:26px;font-weight:700;line-height:1.2}
+#pdlg .less{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;align-items:center;padding:12px 0;border-top:2px solid var(--guide)}
+#pdlg .less b{font-weight:700;line-height:1.25}#pdlg .less small{display:block;font-weight:500;font-size:15px}
+#pdlg .ls{display:flex;flex-wrap:wrap;gap:6px}
+#pdlg .lt{position:relative;display:inline-grid;place-items:center;width:44px;height:48px;border-radius:10px;font-size:24px;line-height:1;padding-top:4px;border:2px dashed var(--guide)}
+#pdlg .lt.o{border:2px solid var(--teal)}
+#pdlg .lt.t{border:2px solid var(--teal);background:var(--teal);color:var(--onteal)}
+#pdlg .key{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px;margin:8px 0 14px}
+#pdlg .key span{display:flex;gap:8px;align-items:center}#pdlg .key .lt{width:26px;height:28px;font-size:14px;border-radius:7px}
+#pdlg .again button{background:var(--guide);border-radius:12px;padding:6px 14px}#pdlg .again [lang=hi]{font-size:26px;line-height:1.2;margin-right:6px}
+#pdlg details{margin-top:26px;border-top:2px solid var(--guide);padding-top:12px}#pdlg summary{font-weight:700;cursor:pointer;min-height:44px;padding-top:8px}
+@media(max-width:520px){#pdlg .less{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header class="band" style="padding-bottom:26px"><div class="in">
 <h1>Learn the Hindi letters</h1>
 <p>Hindi letters hang from a line, like washing. Tap one to hear it, then trace it.</p>
+<div class="row" id="who"></div>
 <nav class="pick" id="pick" aria-label="Lessons"></nav>
 <div class="line" id="line"></div>
 
@@ -139,12 +170,14 @@ canvas{display:block;width:100%;aspect-ratio:1.25;border-radius:14px;touch-actio
 
 <script src="letters.js"></script>
 <script src="clips.js"></script>
+<script src="progress.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),KEY='hindi-letters-v1';
-let S={l:0,i:0,seen:{},stars:{}},Q=null;
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const none={l:0,i:0,seen:{},traced:{},stars:{},tricky:{}};
+let S={...none},Q=null;
+try{const o=window.Progress?.load()||JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch(e){}
+const save=()=>{if(!window.Progress?.save(S))try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const L=()=>LESSONS[S.l],cur=()=>L().letters[S.i];
 const star='<svg viewBox="0 0 24 24" role="img" aria-label="Star earned"><path d="M12 1.5l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 18.1l-6.6 3.7 1.5-7.4L1.300 9.300l7.500-.9z"/></svg>';
 
@@ -188,7 +221,7 @@ function check(){
  const c=hit/need.length,messy=tot>need.length*2.4;
  $('fill').style.width=Math.min(100,c/.85*100)+'%';
  if(messy)$('tmsg').textContent='Lots of colour! Tap Start again and stay close to the letter.';
- else if(c>=.85){done=true;$('tmsg').textContent='Well done! शाबाश! (shaa-baash)';play(S.l,S.i,'l')}
+ else if(c>=.85){done=true;S.traced[cur()[0]]=1;save();$('tmsg').textContent='Well done! शाबाश! (shaa-baash)';play(S.l,S.i,'l')}
  else $('tmsg').textContent=c>.5?'Nearly there. Fill the pale parts.':'Good start. Keep going.'}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}last=null;stroke(e)});
 cv.addEventListener('pointermove',e=>{if(last)stroke(e)});
@@ -232,7 +265,7 @@ function paint(){
  $('opts').style.gridTemplateColumns=`repeat(${Q.opts.length},minmax(0,1fr))`;$('opts').hidden=false;
  $('msg').textContent='';$('qnext').hidden=true;$('qback').hidden=false}
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||Q.ok)return;const n=Q.order[Q.at],o=+b.dataset.o,r=L().letters;
- if(o===n){Q.ok=true;if(!Q.tried)Q.right++;b.className='yes';$('msg').textContent=`Yes! ${r[n][0]} as in ${r[n][3]}, ${r[n][5]}.`;play(S.l,n,'w');
+ if(o===n){Q.ok=true;if(!Q.tried)Q.right++;S.tricky[r[n][0]]=Q.tried?Date.now():-Date.now();save();b.className='yes';$('msg').textContent=`Yes! ${r[n][0]} as in ${r[n][3]}, ${r[n][5]}.`;play(S.l,n,'w');
   $('qnext').hidden=false;$('qnext').textContent=Q.at<Q.order.length-1?'Next question':'See how you did';$('qnext').focus({preventScroll:true})}
  else if(!b.classList.contains('no')){Q.tried=true;b.className='no';$('msg').textContent=`That one is ${r[o][0]}, “${r[o][1]}”. Try again.`;play(S.l,o,'l')}};
 $('qnext').onclick=()=>{
@@ -257,6 +290,8 @@ $('next').onclick=()=>S.i<L().letters.length-1?go(S.l,S.i+1,true):startQuiz();
 $('prev').onclick=()=>S.i?go(S.l,S.i-1,true):go(S.l-1,LESSONS[S.l-1].letters.length-1,true);
 addEventListener('hashchange',()=>{const m=/^#lesson-(\d+)$/.exec(location.hash),n=m&&m[1]-1;if(m&&LESSONS[n]&&n!==S.l)go(n,0)});
 
+/* used by progress.js when the child changes or news arrives from another device */
+window.App={go:(l,i)=>go(l,i),set(s){S={...none,...s};if(!LESSONS[S.l]||!cur())S.l=S.i=0;go(S.l,S.i)},refresh(s){S={...S,seen:s.seen,traced:s.traced,stars:s.stars,tricky:s.tricky};nav()}};
 function start(d){
  const m=/^#lesson-(\d+)$/.exec(location.hash);
  if(m&&LESSONS[m[1]-1]&&m[1]-1!==S.l){S.l=m[1]-1;S.i=0}

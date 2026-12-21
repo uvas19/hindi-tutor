@@ -1,0 +1,48 @@
+rules_version = '2';
+// Each family's data can be read and changed only by the parent account it belongs to.
+// Anything not allowed here is refused.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isParent(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function smallMap(m, max) {
+      return m is map && m.size() <= max;
+    }
+
+    function validPin(p) {
+      return p is map && p.keys().hasOnly(['salt', 'hash']) && p.keys().hasAll(['salt', 'hash'])
+        && p.salt is string && p.salt.size() <= 64
+        && p.hash is string && p.hash.size() <= 128;
+    }
+
+    function validChild(d) {
+      let fields = ['name', 'named', 'made', 'last', 'l', 'i', 'seen', 'traced', 'stars', 'tricky'];
+      return d.keys().hasOnly(fields) && d.keys().hasAll(fields)
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 20
+        && d.named is int && d.made is int && d.last is int
+        && d.l is int && d.l >= 0 && d.l < 50
+        && d.i is int && d.i >= 0 && d.i < 50
+        && smallMap(d.seen, 80) && smallMap(d.traced, 80)
+        && smallMap(d.stars, 50) && smallMap(d.tricky, 80);
+    }
+
+    match /families/{uid} {
+      allow get, delete: if isParent(uid);
+      allow create, update: if isParent(uid)
+        && request.resource.data.keys().hasOnly(['pin'])
+        && request.resource.data.keys().hasAll(['pin'])
+        && validPin(request.resource.data.pin);
+
+      // Up to six children in a family: c1 to c6
+      match /children/{child} {
+        allow read, delete: if isParent(uid);
+        allow create, update: if isParent(uid)
+          && child.matches('^c[1-6]$')
+          && validChild(request.resource.data);
+      }
+    }
+  }
+}

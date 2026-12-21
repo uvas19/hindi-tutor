@@ -1,4 +1,23 @@
 {
+  "firestore": {
+    "rules": "firestore.rules",
+    "location": "nam5"
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "hosting": {
+      "port": 5000
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  },
   "hosting": {
     "public": "public",
     "ignore": [
@@ -26,6 +45,15 @@
       },
       {
         "source": "/fonts/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "/sdk/**",
         "headers": [
           {
             "key": "Cache-Control",
