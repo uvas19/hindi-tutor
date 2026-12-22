@@ -22,7 +22,7 @@
 :root{color-scheme:light dark;
 --sun:light-dark(#ffc526,#3a1030);--ink:light-dark(#43102f,#ffeccb);--card:light-dark(#fff,#571b47);
 --pink:light-dark(#d81e63,#ff6d9f);--onpink:light-dark(#fff,#350a28);--teal:light-dark(#00707a,#5fd6d6);--onteal:light-dark(#fff,#06282c);
---guide:light-dark(#f3dbe5,#7b3a68);--deep:light-dark(#43102f,#240820);--ondeep:#ffeccb}
+--guide:light-dark(#f3dbe5,#7b3a68);--good:light-dark(#1f8a3b,#74dc8a);--deep:light-dark(#43102f,#240820);--ondeep:#ffeccb}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -130,7 +130,7 @@ canvas{display:block;width:100%;aspect-ratio:1.25;border-radius:14px;touch-actio
 <p id="mute" class="fine" hidden>No recording for this one yet. Ask someone who speaks Hindi to say it for you.</p>
 </div>
 <div class="card pad">
-<div class="row" style="justify-content:space-between"><h3>Trace it</h3><button class="btn soft" id="clear">Start again</button></div>
+<div class="row" style="justify-content:space-between"><h3>Trace it</h3><div class="row"><button class="btn" id="watch" hidden>Watch again</button><button class="btn soft" id="clear">Start again</button></div></div>
 <canvas id="cv" role="img" aria-label="Tracing pad"></canvas>
 <div class="bar"><i id="fill"></i></div>
 <div id="tmsg" aria-live="polite"></div>
@@ -162,13 +162,14 @@ canvas{display:block;width:100%;aspect-ratio:1.25;border-radius:14px;touch-actio
 <div class="notes">
 <div><h3>Take it slowly</h3><p>One lesson has four to six letters. That is plenty for a sitting of about ten minutes. Go over the last lesson before starting a new one.</p></div>
 <div><h3>Say it aloud together</h3><p>Every plain consonant carries a small “a” sound, so क is “ka”, not “kay”. Repeat each letter after the speaker, then say the picture word.</p></div>
-<div><h3>Write it on paper too</h3><p>The usual habit is to write the body of a letter first, from left to right, and draw the top line last. The tracing pad checks the shape, not the order of the strokes.</p></div>
+<div><h3>Write it on paper too</h3><p>The usual habit is to write the body of a letter first, from left to right, and draw the top line last. The tracing pad shows the strokes in order and checks each one.</p></div>
 <div><h3>What comes next</h3><p>After the letters come matras, the small signs that add a vowel to a consonant: क with आ becomes का. You will spot them in the picture words here.</p></div>
 </div>
-<p class="fine">The voices are real people, from the University of Texas at Austin: letters from <a href="https://hindi.la.utexas.edu/resources/pronouncing-the-hindi-alphabet/">Pronouncing the Hindi Alphabet</a> by Mansi Bajaj, words from <a href="https://hindi.la.utexas.edu/resources/glossaries-alive/">Glossaries Alive</a> and <a href="https://hindi.la.utexas.edu/resources/spoken-thesaurus/">A Spoken Thesaurus</a> by Rupert Snell and Neha Ladha. All are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and were cut into single letters and words here. Seven letters and 13 words were recorded for this page. English sound hints are only close matches. Stars are kept on this device only.</p>
+<p class="fine">The voices are real people, from the University of Texas at Austin: letters from <a href="https://hindi.la.utexas.edu/resources/pronouncing-the-hindi-alphabet/">Pronouncing the Hindi Alphabet</a> by Mansi Bajaj, words from <a href="https://hindi.la.utexas.edu/resources/glossaries-alive/">Glossaries Alive</a> and <a href="https://hindi.la.utexas.edu/resources/spoken-thesaurus/">A Spoken Thesaurus</a> by Rupert Snell and Neha Ladha. All are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and were cut into single letters and words here. The stroke order follows the handwriting videos in <a href="https://hindi.la.utexas.edu/resources/the-hindi-script/">The Hindi Script</a>. Seven letters and 13 words were recorded for this page. English sound hints are only close matches. Stars are kept on this device only.</p>
 </div></section>
 
 <script src="letters.js"></script>
+<script src="strokes.js"></script>
 <script src="clips.js"></script>
 <script src="progress.js"></script>
 <script>
@@ -191,13 +192,15 @@ const play=(l,i,k)=>{if(k==='l'&&!hasL(l,i))k='w';else if(k==='w'&&!hasW(l,i))k=
 /* tracing pad: compares the child's strokes with the printed letter */
 const cv=$('cv'),cx=cv.getContext('2d'),ink=document.createElement('canvas'),ix=ink.getContext('2d',{willReadFrequently:true}),
  mask=document.createElement('canvas'),mx=mask.getContext('2d',{willReadFrequently:true});
-let W=0,H=0,last=null,done=false,dirty=false,need=[];
+let G=null,W=0,H=0,last=null,done=false,dirty=false,need=[];
 const col=n=>{const p=document.createElement('i');p.style.color=`var(${n})`;cv.after(p);const c=getComputedStyle(p).color;p.remove();return c};
 function drawPad(){
  cx.clearRect(0,0,W,H);
+ if(G)return drawGuided();
  cx.drawImage(mask,0,0);cx.globalCompositeOperation='source-in';cx.fillStyle=col('--guide');cx.fillRect(0,0,W,H);
  cx.globalCompositeOperation='source-over';cx.drawImage(ink,0,0)}
 function resetPad(){
+ const was=G?.play&&G.ch;stopDemo();G=null;
  const r=cv.clientWidth;if(!r)return;
  W=Math.round(r*1.5);H=Math.round(W/1.25);
  for(const c of[cv,ink,mask]){c.width=W;c.height=H}
@@ -209,10 +212,13 @@ function resetPad(){
  mx.fillText(ch,(W-m.actualBoundingBoxRight+m.actualBoundingBoxLeft)/2,(H+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
  const d=mx.getImageData(0,0,W,H).data;need=[];
  for(let y=2;y<H;y+=5)for(let x=2;x<W;x+=5)if(d[(y*W+x)*4+3]>128)need.push((y*W+x)*4+3);
- done=dirty=false;last=null;$('fill').style.width=0;$('tmsg').textContent='Use a finger, pen or mouse. Cover the whole letter.';drawPad()}
+ done=dirty=false;last=null;$('fill').style.width=0;$('watch').hidden=!STROKES[ch];
+ if(STROKES[ch])return startGuided(ch,was===ch);
+ $('tmsg').textContent='Use a finger, pen or mouse. Cover the whole letter.';drawPad()}
 const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 function stroke(e){const p=at(e);ix.strokeStyle=col('--pink');ix.lineWidth=H*.085;ix.lineCap=ix.lineJoin='round';
  ix.beginPath();ix.moveTo(...(last||p));ix.lineTo(p[0]+.1,p[1]);ix.stroke();last=p;dirty=true;drawPad()}
+function letterDone(){done=true;S.traced[cur()[0]]=1;save();$('tmsg').textContent='Well done! शाबाश! (shaa-baash)';play(S.l,S.i,'l')}
 function check(){
  last=null;if(!need.length||done||!dirty)return;
  const d=ix.getImageData(0,0,W,H).data;let hit=0,tot=0;
@@ -221,11 +227,98 @@ function check(){
  const c=hit/need.length,messy=tot>need.length*2.4;
  $('fill').style.width=Math.min(100,c/.85*100)+'%';
  if(messy)$('tmsg').textContent='Lots of colour! Tap Start again and stay close to the letter.';
- else if(c>=.85){done=true;S.traced[cur()[0]]=1;save();$('tmsg').textContent='Well done! शाबाश! (shaa-baash)';play(S.l,S.i,'l')}
+ else if(c>=.85)letterDone();
  else $('tmsg').textContent=c>.5?'Nearly there. Fill the pale parts.':'Good start. Keep going.'}
-cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}last=null;stroke(e)});
-cv.addEventListener('pointermove',e=>{if(last)stroke(e)});
-for(const t of['pointerup','pointercancel'])cv.addEventListener(t,check);
+
+/* Stroke by stroke: used for the letters in strokes.js. The pad is 1000 units wide there.
+   G.s is the stroke being written, G.p how far along it the child has got (one step is 10 units). */
+const NEAR=95,AHEAD=13;
+const pts={},path=d=>pts[d]??=(()=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',d);
+ const n=Math.round(e.getTotalLength()/10);return Array.from({length:n+1},(_,i)=>{const q=e.getPointAtLength(e.getTotalLength()*i/n);return[q.x,q.y]})})();
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),shown={};
+let demo=0;
+const mukta=()=>[...document.fonts||[]].some(f=>/Mukta/.test(f.family)&&f.status==='loaded'&&/U[+]0?900/i.test(f.unicodeRange));
+function startGuided(ch,again){
+ G={ch,all:STROKES[ch].map(path),s:0,p:0,line:[],pen:false,play:null};
+ if(!mukta()){ /* another font has other shapes, so draw the letter from the strokes */
+  mx.clearRect(0,0,W,H);for(const a of G.all)trail(mx,a,a.length-1,W*.075,'#000')}
+ say();drawPad();
+ if((again||!calm.matches&&!shown[ch])&&mukta()&&!$('learn').hidden){shown[ch]=1;runDemo()}
+ $('watch').textContent=shown[ch]?'Watch again':'Watch'}
+const isDot=()=>G.all[G.s].length<5;
+const say=t=>$('tmsg').textContent=t||`Stroke ${G.s+1} of ${G.all.length}. ${isDot()?`Tap the dot with the ${G.s+1} on it.`:'Start at the dot and follow the arrows.'}`;
+function trail(c,a,to,w,colour){const k=W/1000;c.strokeStyle=colour;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();
+ for(let i=0;i<=to;i++)c.lineTo(a[i][0]*k,a[i][1]*k);if(!to)c.lineTo(a[0][0]*k+.1,a[0][1]*k);c.stroke()}
+/* colours in the letter itself along a stroke, and nothing outside it */
+const tint=document.createElement('canvas'),tx=tint.getContext('2d');
+function fillAlong(parts){
+ if(tint.width!==W||tint.height!==H){tint.width=W;tint.height=H}
+ tx.globalCompositeOperation='source-over';tx.clearRect(0,0,W,H);
+ for(const[a,to,colour]of parts)trail(tx,a,to,W*.1,colour);
+ tx.globalCompositeOperation='destination-in';tx.drawImage(mask,0,0);cx.drawImage(tint,0,0)}
+function dot(q,n,big){const k=W/1000,r=(big?34:22)*k;cx.beginPath();cx.arc(q[0]*k,q[1]*k,r,0,7);
+ cx.fillStyle=col(big?'--pink':'--card');cx.fill();cx.lineWidth=5*k;cx.strokeStyle=col(big?'--card':'--pink');cx.stroke();
+ cx.fillStyle=col(big?'--onpink':'--pink');cx.font=`700 ${(big?44:28)*k}px "Baloo 2",system-ui,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(n,q[0]*k,q[1]*k+3*k)}
+function arrows(a,from){const k=W/1000;cx.strokeStyle=col('--pink');cx.lineCap=cx.lineJoin='round';
+ cx.lineWidth=5*k;cx.setLineDash([1,16*k]);cx.beginPath();for(let i=from;i<a.length;i++)cx.lineTo(a[i][0]*k,a[i][1]*k);cx.stroke();cx.setLineDash([]);
+ cx.lineWidth=9*k;for(let i=from+8;i<a.length;i+=11){const[x,y]=a[i],b=a[i-2],t=Math.atan2(y-b[1],x-b[0]);
+  cx.beginPath();for(const d of[2.4,0,-2.4])cx.lineTo((x+(d?22*Math.cos(t+d):0))*k,(y+(d?22*Math.sin(t+d):0))*k);cx.stroke()}}
+function drawGuided(){
+ cx.save();cx.drawImage(mask,0,0);cx.globalCompositeOperation='source-in';cx.fillStyle=col('--guide');cx.fillRect(0,0,W,H);cx.restore();
+ cx.save();const k=W/1000,D=G.play;
+ if(D){const a=G.all[D.s];
+  fillAlong(G.all.slice(0,D.s+1).map((q,i)=>[q,i<D.s?q.length-1:Math.floor(D.p),col('--pink')]));
+  dot(a[0],D.s+1,true);const q=a[Math.floor(D.p)];cx.font=`${150*k}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+  cx.textAlign='center';cx.textBaseline='top';cx.fillStyle=col('--ink');cx.fillText('👆',(q[0]+14)*k,(q[1]-4)*k);cx.restore();return}
+ const good=col('--good');
+ fillAlong(G.all.slice(0,G.s).map(q=>[q,q.length-1,good]));
+ if(!done){
+  for(let i=G.all.length-1;i>G.s;i--)if(G.all[G.s].every(q=>gap(q,G.all[i][0])>45))dot(G.all[i][0],i+1,false);
+  arrows(G.all[G.s],G.p);
+  if(G.line.length){cx.strokeStyle=col('--pink');cx.lineWidth=H*.06;cx.lineCap=cx.lineJoin='round';
+   for(const l of G.line){cx.beginPath();for(const q of l)cx.lineTo(q[0]*k,q[1]*k);if(l.length===1)cx.lineTo(l[0][0]*k+.1,l[0][1]*k);cx.stroke()}}
+  if(!G.pen)dot(G.all[G.s][G.p],G.s+1,true)}
+ cx.restore()}
+const gap=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function progress(){const n=G.all.reduce((t,a)=>t+a.length,0),at=G.all.slice(0,G.s).reduce((t,a)=>t+a.length,0)+G.p;$('fill').style.width=(done?100:at/n*100)+'%'}
+function retry(t){G.line=[];G.p=0;G.pen=false;last=null;say(t);progress();drawPad()}
+function guidedDown(q){
+ if(done)return;
+ if(gap(q,G.all[G.s][G.p])>NEAR){G.pen=false;last=null;say(G.p?'Keep going from the dot.':`Try from the dot with the ${G.s+1} on it.`);return}
+ G.pen=true;last=q;G.line.push([q]);say();guidedStep(q);progress();drawPad()}
+function guidedStep(q){
+ const a=G.all[G.s];let best=G.p,d=1e9;
+ for(let i=G.p;i<=Math.min(a.length-1,G.p+AHEAD);i++){const g=gap(q,a[i]);if(g<d-.01){d=g;best=i}}
+ if(d>NEAR){retry('Almost! Try from the dot, and follow the arrows.');return false}
+ G.p=best;dirty=true;
+ if(best<a.length-3)return true;
+ strokeDone();return false}
+function strokeDone(){
+ G.s++;G.p=0;G.line=[];G.pen=false;last=null;
+ if(G.s===G.all.length)letterDone();else say(`Good! Now stroke ${G.s+1} of ${G.all.length}${isDot()?': tap the dot':''}.`)}
+function guidedMove(q){
+ const f=last,n=Math.max(1,Math.ceil(gap(f,q)/10));
+ for(let i=1;i<=n;i++){const m=[f[0]+(q[0]-f[0])*i/n,f[1]+(q[1]-f[1])*i/n];G.line.at(-1)?.push(m);last=m;if(!guidedStep(m))break}
+ progress();drawPad()}
+function guidedUp(){if(!G.pen)return;
+ if(G.p>=G.all[G.s].length*.67&&G.p>=G.all[G.s].length-8){strokeDone();progress();return drawPad()} /* stopping a little short is fine */
+ G.pen=false;last=null;if(!done)say('Keep going from the dot.');drawPad()}
+function stopDemo(){cancelAnimationFrame(demo);demo=0;if(G)G.play=null}
+function runDemo(){
+ stopDemo();const g=G;if(!g)return;Object.assign(g,{s:0,p:0,line:[],pen:false});done=dirty=false;last=null;progress();
+ g.play={s:0,p:0};say('Watch how it is written.');$('watch').textContent='Watch again';shown[g.ch]=1;let t0=0,wait=500;
+ const tick=t=>{if(G!==g||!g.play)return;const dt=Math.min(50,t-(t0||t));t0=t;
+  if(wait>0)wait-=dt;else{const a=g.all[g.play.s];g.play.p=Math.min(a.length-1,g.play.p+dt*.045);
+   if(g.play.p===a.length-1){if(g.play.s===g.all.length-1){if(g.end){g.end=0;stopDemo();say('Your turn. Start at the dot and follow the arrows.');return drawPad()}g.end=1;wait=900}else{g.play={s:g.play.s+1,p:0};wait=400}}}
+  drawPad();demo=requestAnimationFrame(tick)};
+ g.end=0;drawPad();demo=requestAnimationFrame(tick)}
+$('watch').onclick=()=>{if(!G)return;runDemo()};
+
+const unit=e=>at(e).map(v=>v*1000/W);
+cv.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}last=null;
+ if(G){if(G.play){stopDemo();say();drawPad()}guidedDown(unit(e))}else stroke(e)});
+cv.addEventListener('pointermove',e=>{if(!last||!e.isPrimary)return;if(G)guidedMove(unit(e));else stroke(e)});
+for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>G?guidedUp():check());
 
 function nav(){
  $('pick').innerHTML=LESSONS.map((l,n)=>`<button data-l="${n}" ${n===S.l?'aria-current="true"':''}>${n+1}. ${l.name}${S.stars[n]?' ★':''}</button>`).join('');
