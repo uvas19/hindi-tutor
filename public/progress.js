@@ -18,7 +18,7 @@ const store = () => { try { localStorage.setItem(KEY, JSON.stringify(D)) } catch
 const fresh = name => ({name, named: Date.now(), made: Date.now(), last: 0, l: 0, i: 0, seen: {}, traced: {}, stars: {}, tricky: {}});
 /* the same fields in the same order, so two records can be compared as text */
 const tidy = k => {
-  const map = m => Object.fromEntries(Object.entries(m || {}).sort((a, b) => a[0] < b[0] ? -1 : 1));
+  const map = m => Object.entries(m || {}).sort((a, b) => a[0] < b[0] ? -1 : 1).reduce((o, [k, v]) => { o[k] = v; return o }, {});
   return {name: k.name, named: k.named || 0, made: k.made, last: k.last || 0, l: k.l || 0, i: k.i || 0,
     seen: map(k.seen), traced: map(k.traced), stars: map(k.stars), tricky: map(k.tricky)};
 };
@@ -35,7 +35,7 @@ function join(a, b) {
 
 /* ---------- used by the lesson page ---------- */
 let touched = false, pushTimer = 0;
-for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => touched = true, true);
+for (const t of ['pointerdown', 'touchstart', 'mousedown', 'keydown']) addEventListener(t, () => touched = true, true);
 const lesson = k => ({l: k.l, i: k.i, seen: {...k.seen}, traced: {...k.traced}, stars: {...k.stars}, tricky: {...k.tricky}});
 window.Progress = {
   /* what the page starts with: the active child's record, or null for this device's own */
@@ -60,12 +60,24 @@ function useChild(id) {
 
 /* ---------- Firebase ---------- */
 let F = null, loading = null, user = null, authReady = null;
+/* What the Firebase files expect and Safari before 14 lacks. They use BigInt only for a number type
+   this site never stores, so a plain number is enough. */
+function patchOldSafari() {
+  const w = window;
+  if (!w.globalThis) w.globalThis = w;
+  if (!w.BigInt) { w.BigInt = x => Number(x); w.BigInt.asUintN = (bits, x) => x }
+  if (!Promise.allSettled) Promise.allSettled = all => Promise.all([...all].map(p => Promise.resolve(p).then(
+    value => ({status: 'fulfilled', value}), reason => ({status: 'rejected', reason}))));
+  if (!Object.fromEntries) Object.fromEntries = all => [...all].reduce((o, [k, v]) => { o[k] = v; return o }, {});
+}
 function firebase() {
-  return loading ??= (async () => {
+  if (loading) return loading;
+  patchOldSafari();
+  return loading = (async () => {
     const [app, auth, fs] = await Promise.all(['app', 'auth', 'firestore-lite'].map(n => import(`${SDK}firebase-${n}.js`)));
     const local = ['localhost', '127.0.0.1'].includes(location.hostname);
     const config = await fetch('/__/firebase/init.json').then(r => r.json()).catch(() => null);
-    if (!config?.projectId) throw Object.assign(new Error('No Firebase web app'), {code: 'setup'});
+    if (!config || !config.projectId) throw Object.assign(new Error('No Firebase web app'), {code: 'setup'});
     const a = app.initializeApp(config), au = auth.getAuth(a), db = fs.getFirestore(a);
     if (local) { // trying it on your own computer: use the emulators, never the real data
       auth.connectAuthEmulator(au, 'http://127.0.0.1:9099', {disableWarnings: true});
@@ -116,7 +128,7 @@ async function pushChild(id) {
     if (!same(both, s.data())) t.set(kidRef(id), both);
     return both;
   });
-  if (user?.uid !== uid || !out || !D.kids[id]) return;
+  if (!user || user.uid !== uid || !out || !D.kids[id]) return;
   out === 'gone' ? drop(id) : keep(id, out);
 }
 /* one job at a time, so that two syncs on this device never cross */
@@ -132,7 +144,7 @@ function syncAll() {
     if (!user) return;
     const uid = user.uid;
     const [fam, kids] = await Promise.all([F.fs.getDoc(famRef()), F.fs.getDocs(F.fs.collection(famRef(), 'children'))]);
-    if (user?.uid !== uid) return;
+    if (!user || user.uid !== uid) return;
     D.pin = fam.exists() ? fam.data().pin : null;
     const there = new Map(kids.docs.map(d => [d.id, d.data()]));
     for (const id of Object.keys(D.kids)) if (!there.has(id) && D.synced[id]) drop(id);
@@ -168,12 +180,22 @@ let unlocked = false, busy = false, view = '', tab = null, idle = 0;
 const el = (tag, props, ...kids) => {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) k in n ? n[k] = v : n.setAttribute(k, v);
-  n.append(...kids.flat().filter(x => x != null && x !== false)); return n;
+  n.append(...[].concat(...kids).filter(x => x != null && x !== false)); return n;
 };
+const fill = (n, ...kids) => { while (n.firstChild) n.removeChild(n.firstChild); n.append(...kids) };
 const dlg = el('dialog', {id: 'pdlg', 'aria-labelledby': 'pttl'});
 document.body.append(dlg);
-dlg.addEventListener('close', () => { unlocked = false; view = ''; dlg.replaceChildren(); who() });
-for (const t of ['pointerdown', 'keydown']) dlg.addEventListener(t, stay);
+if (!dlg.showModal) { // Safari before 15.4
+  const shade = el('div', {id: 'pshade', hidden: true, onclick: () => dlg.close()});
+  document.body.append(shade); dlg.className = 'old'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
+  Object.defineProperty(dlg, 'open', {get: () => dlg.hasAttribute('open')});
+  dlg.showModal = () => { dlg.setAttribute('open', ''); shade.hidden = false };
+  dlg.close = () => { if (!dlg.open) return; dlg.removeAttribute('open'); shade.hidden = true; dlg.dispatchEvent(new Event('close')) };
+  addEventListener('keydown', e => { if (e.key === 'Escape') dlg.close() });
+  addEventListener('focusin', e => { if (dlg.open && !dlg.contains(e.target)) dlg.querySelector('button').focus() });
+}
+dlg.addEventListener('close', () => { unlocked = false; view = ''; fill(dlg); who() });
+for (const t of ['pointerdown', 'touchstart', 'mousedown', 'keydown']) dlg.addEventListener(t, stay);
 function stay() { clearTimeout(idle); if (unlocked) idle = setTimeout(lock, LOCK_AFTER) }
 function lock() { if (!unlocked) return; unlocked = false; if (dlg.open) route() }
 
@@ -181,10 +203,10 @@ const btn = (text, onclick, cls = 'btn') => el('button', {type: 'button', classN
 let err;
 function screen(name, title, ...body) {
   view = name; err = el('p', {className: 'err', role: 'alert'});
-  dlg.replaceChildren(el('div', {className: 'top'}, el('h2', {id: 'pttl', tabIndex: -1}, title), btn('Close', () => dlg.close(), 'x')), ...body.flat().filter(Boolean), err);
+  fill(dlg, el('div', {className: 'top'}, el('h2', {id: 'pttl', tabIndex: -1}, title), btn('Close', () => dlg.close(), 'x')), ...[].concat(...body).filter(Boolean), err);
   dlg.scrollTop = 0; (dlg.querySelector('input:not([type=checkbox])') || dlg.querySelector('h2')).focus({preventScroll: true});
 }
-const why = e => ({
+function why(e) { const text = {
   setup: 'This site has no Firebase web app yet. See the set-up steps in the README.',
   'auth/popup-blocked': 'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.',
   'auth/popup-closed-by-user': 'The sign-in window was closed before it finished.',
@@ -194,13 +216,23 @@ const why = e => ({
   'auth/unauthorized-domain': 'This web address is not on the list of allowed sites in Firebase sign-in settings.',
   'permission-denied': 'The database refused this. Check that the rules were deployed (see the README).',
   full: `A family can have up to ${MAX} children.`
-}[e.code] ?? 'That did not work. Check the internet connection and try again.');
+}[e.code]; if (text !== undefined) return text;
+  return 'That did not work. Check the internet connection and try again.';
+}
 /* run a job with the buttons off, and show what went wrong if it fails */
 async function doing(job) {
   if (busy) return; busy = true; err.textContent = '';
   const off = [...dlg.querySelectorAll('button:not(.x),input')].filter(b => !b.disabled); off.forEach(b => b.disabled = true);
-  try { await job() } catch (e) { console.warn(e); err.textContent = why(e) }
+  try { await job() } catch (e) { console.warn(e); err.textContent = why(e); if (/^auth\//.test(e.code)) signInHelp(e) }
   finally { busy = false; off.forEach(b => b.disabled = false) }
+}
+/* Some browsers, Safari above all, can block the sign-in window from talking to a web.app page.
+   The same site at firebaseapp.com shares its address with the sign-in window, so it is not affected. */
+function signInHelp(e) {
+  const host = /^(.+)\.web\.app$/.exec(location.hostname);
+  if (!host || e.code === 'auth/user-mismatch' || document.getElementById('other')) return;
+  const name = host[1], url = `https://${name}.firebaseapp.com/`;
+  err.after(el('p', {id: 'other'}, 'Still not working? Open this site at ', el('a', {href: url}, `${name}.firebaseapp.com`), ' and sign in there.'));
 }
 const google = () => { const p = new F.auth.GoogleAuthProvider(); p.setCustomParameters({prompt: 'select_account'}); return p };
 
@@ -257,7 +289,11 @@ function askPin() {
     const box = f.querySelector('#pin');
     if (await hashPin(box.value, D.pin.salt) === D.pin.hash) {
       D.tries = 0; D.wait = 0; store(); unlocked = true; stay(); route();
-      if (user) syncAll().then(() => { if (view === 'report') report() }, () => {});
+      if (user) syncAll().then(() => { // show what arrived, without closing or moving what the parent is looking at
+        if (view !== 'report' || busy) return;
+        const more = dlg.querySelector('details').open, at = dlg.scrollTop;
+        report(); dlg.querySelector('details').open = more; dlg.scrollTop = at;
+      }, () => {});
       return;
     }
     box.value = ''; D.tries++;
@@ -284,7 +320,7 @@ function report() {
   const ids = Object.keys(D.kids).sort();
   if (!D.kids[tab]) tab = D.kids[D.active] ? D.active : ids[0];
   const k = D.kids[tab], count = m => LESSONS.reduce((n, l) => n + l.letters.filter(r => m[r[0]]).length, 0);
-  const again = LESSONS.flatMap((l, a) => l.letters.map((r, b) => ({r, a, b}))).filter(x => k.tricky[x.r[0]] > 0).sort((x, y) => k.tricky[y.r[0]] - k.tricky[x.r[0]]);
+  const again = [].concat(...LESSONS.map((l, a) => l.letters.map((r, b) => ({r, a, b})))).filter(x => k.tricky[x.r[0]] > 0).sort((x, y) => k.tricky[y.r[0]] - k.tricky[x.r[0]]);
   const sum = (t, v) => el('div', {}, el('dt', {}, t), el('dd', {}, v));
   screen('report', `${k.name}’s progress`,
     ids.length > 1 && el('div', {className: 'row tabs'}, ids.map(id => el('button', {type: 'button', 'aria-pressed': id === tab, onclick: () => { tab = id; report() }}, D.kids[id].name))),
@@ -312,7 +348,7 @@ function report() {
         }), 'btn soft')),
       el('div', {className: 'row'}, btn('Change the PIN', () => newPin(true), 'btn soft'), btn('Sign out', signOut, 'btn soft'),
         btn('Delete everything', () => sure('Delete your account?', 'This deletes every child’s name and progress, the PIN and your sign-in on this site. It can’t be undone. Google will ask you to confirm the account first.', 'Yes, delete everything', wipe), 'btn soft')),
-      el('p', {className: 'fine'}, user?.email ? `Signed in as ${user.email}. ` : '', el('a', {href: 'privacy.html'}, 'What is stored'))));
+      el('p', {className: 'fine'}, user && user.email ? `Signed in as ${user.email}. ` : '', el('a', {href: 'privacy.html'}, 'What is stored'))));
 }
 const nameBox = v => el('label', {}, 'Name or nickname', el('input', {id: 'kname', maxLength: 20, value: v, required: true, autocomplete: 'off'}));
 const nameOf = f => { const n = f.querySelector('#kname').value.trim(); if (!n) err.textContent = 'Type a name or nickname.'; return n };
@@ -322,8 +358,9 @@ function addChild() {
     form(f => doing(async () => {
       const name = nameOf(f); if (!name) return;
       const rec = fresh(name);
-      if (f.querySelector('#carry')?.checked) for (const m of ['seen', 'traced', 'stars', 'tricky']) rec[m] = {...own[m]};
-      if (f.querySelector('#carry')?.checked) { rec.l = own.l; rec.i = own.i; rec.last = Date.now() }
+      const carry = f.querySelector('#carry'), copy = carry && carry.checked;
+      if (copy) for (const m of ['seen', 'traced', 'stars', 'tricky']) rec[m] = {...own[m]};
+      if (copy) { rec.l = own.l; rec.i = own.i; rec.last = Date.now() }
       await syncAll();
       const id = await queue(() => F.fs.runTransaction(F.db, async t => {
         for (let n = 1; n <= MAX; n++) if (!(await t.get(kidRef('c' + n))).exists()) { t.set(kidRef('c' + n), tidy(rec)); return 'c' + n }
@@ -367,7 +404,7 @@ async function wipe() {
 /* ---------- the row under the title: which child is learning ---------- */
 function who() {
   const box = document.getElementById('who'), ids = Object.keys(D.kids).sort();
-  box.replaceChildren(...(ids.length ? [el('b', {}, 'Who is learning?'), ...ids.map(id => el('button', {type: 'button', className: 'kid', 'aria-pressed': id === D.active, onclick: () => useChild(id)}, D.kids[id].name))] : []),
+  fill(box, ...(ids.length ? [el('b', {}, 'Who is learning?'), ...ids.map(id => el('button', {type: 'button', className: 'kid', 'aria-pressed': id === D.active, onclick: () => useChild(id)}, D.kids[id].name))] : []),
     btn('For parents', open, 'par'));
 }
 who();

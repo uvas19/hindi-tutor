@@ -33,7 +33,11 @@ Don't run `firebase init`: this folder is already set up, and init can overwrite
 
 **To take it offline:** `firebase hosting:disable --project YOUR-PROJECT-ID`. This does not delete the stored progress. Deleting the project in the console does.
 
+**Which devices:** iPhones and iPads need iOS 12 or newer (an iPad Air or iPad mini 2 from 2013 can run it). Macs need Safari 12 or newer.
+
 **On a phone:** open the address and choose "Add to Home Screen" to get an icon. It needs the internet to open. If Google sign-in doesn't open from the icon, sign in from the browser.
+
+**If Google sign-in fails in Safari:** open the same site at `https://YOUR-PROJECT-ID.firebaseapp.com` and sign in there. It is the same site, on the address Google's sign-in window uses. The page shows this link too when sign-in fails.
 
 ## How the progress tracker works
 
