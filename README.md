@@ -17,13 +17,19 @@ firebase apps:create WEB "Hindi letters" --project YOUR-PROJECT-ID
 firebase deploy --only firestore,hosting --project YOUR-PROJECT-ID
 ```
 
-Your site is then at `https://YOUR-PROJECT-ID.web.app`. Open it, choose **For parents**, sign in, and pick a PIN.
+Your site is then at `https://YOUR-PROJECT-ID.web.app`. Open it, choose **For parents**, then **Sign in to keep progress**, and pick a PIN.
 
 **Where the data is kept:** the deploy makes a database in the United States (`nam5`). This can't be changed later. To keep it in Europe instead, change `nam5` to `eur3` in `firebase.json` before the first deploy.
 
 Don't run `firebase init`: this folder is already set up, and init can overwrite the page.
 
-**If the site is already online** from the earlier version, do steps 2 and 3, then run the last two commands with the same project ID.
+**If the site is already online**, only three files are new in this version: `index.html`, `progress.js` and `trace.js`, all in `public`. Copy those three into the `public` folder you deployed from, so your own changes to `privacy.html` and `firebase.json` stay, then run:
+
+```
+firebase deploy --only hosting --project YOUR-PROJECT-ID
+```
+
+If your version has no parent sign-in yet, use this whole folder instead: do steps 2 and 3, then run the last two commands above with the same project ID.
 
 ## Later
 
@@ -43,7 +49,7 @@ Don't run `firebase init`: this folder is already set up, and init can overwrite
 
 - Children never need an account. A parent signs in with Google and adds up to six children, with a nickname each.
 - Progress is saved on the device and joined with the other devices whenever there is internet. Two devices never overwrite each other's progress.
-- The progress view asks for the parent PIN every time, and locks again when it is closed, when the page is hidden, or after three minutes. A child only sees who is learning and the stars on the lesson page.
+- The progress view asks for the parent PIN every time, and locks again when it is closed, when the page is hidden, or after three minutes. A child only sees who is learning and the stars on the first page.
 - The PIN is a lock on the screen, enough for a child. It is not protection against someone skilled who has the unlocked device. A forgotten PIN is reset by signing in to Google again, so a child who can get into the parent's Google account can get in here too.
 - `firestore.rules` lets each parent account reach only its own family's data.
 
@@ -51,4 +57,4 @@ If you open the site to other families, look up the rules on children's data whe
 
 ## Credits to keep
 
-Most of the sounds come from the University of Texas at Austin under CC BY 4.0, which allows public use as long as the credit at the bottom of the page stays. The fonts, Baloo 2 and Mukta, are free under the SIL Open Font License (see `public/fonts/LICENSES.txt`). The Firebase files in `public/sdk` are under the Apache License 2.0.
+Most of the sounds come from the University of Texas at Austin under CC BY 4.0, which allows public use as long as the credit on the first page and the full credits under **For parents** stay. The fonts, Baloo 2 and Mukta, are free under the SIL Open Font License (see `public/fonts/LICENSES.txt`). The Firebase files in `public/sdk` are under the Apache License 2.0.

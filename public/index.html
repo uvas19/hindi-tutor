@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Learn the Hindi letters</title>
-<meta name="description" content="Free Hindi alphabet lessons for children. Hear each letter, trace it, see a picture word and play a short quiz.">
+<meta name="description" content="Free Hindi alphabet lessons for children. Hear each letter, trace it, tap five words and play a short quiz.">
 <meta name="theme-color" content="#ffc526" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#3a1030" media="(prefers-color-scheme:dark)">
 <meta property="og:title" content="Learn the Hindi letters">
@@ -19,83 +19,141 @@
 @font-face { font-family: 'Baloo 2'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/baloo2-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Mukta'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/mukta-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
 @font-face { font-family: 'Mukta'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/mukta-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-:root{color-scheme:light dark;--sun:#ffc526;--ink:#43102f;--card:#fff;--pink:#d81e63;--onpink:#fff;--teal:#00707a;--onteal:#fff;--guide:#f3dbe5;--good:#1f8a3b;--deep:#43102f;--ondeep:#ffeccb}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sun:#3a1030;--ink:#ffeccb;--card:#571b47;--pink:#ff6d9f;--onpink:#350a28;--teal:#5fd6d6;--onteal:#06282c;--guide:#7b3a68;--good:#74dc8a;--deep:#240820}}
-:root[data-theme=dark]{--sun:#3a1030;--ink:#ffeccb;--card:#571b47;--pink:#ff6d9f;--onpink:#350a28;--teal:#5fd6d6;--onteal:#06282c;--guide:#7b3a68;--good:#74dc8a;--deep:#240820}
+/* Runs on iPads back to iOS 12: no gap in flex rows, fluid-size function, aspect-ratio or the newest colour functions */
+:root{color-scheme:light dark;--sun:#ffc526;--ink:#43102f;--card:#fff;--pink:#d81e63;--onpink:#fff;--teal:#00707a;--onteal:#fff;--guide:#f3dbe5;--good:#1f8a3b;--star:#d81e63}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sun:#3a1030;--ink:#ffeccb;--card:#571b47;--pink:#ff6d9f;--onpink:#350a28;--teal:#5fd6d6;--onteal:#06282c;--guide:#7b3a68;--good:#74dc8a;--star:#ffc526}}
+:root[data-theme=dark]{--sun:#3a1030;--ink:#ffeccb;--card:#571b47;--pink:#ff6d9f;--onpink:#350a28;--teal:#5fd6d6;--onteal:#06282c;--guide:#7b3a68;--good:#74dc8a;--star:#ffc526}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--sun);color:var(--ink);font:500 17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
-.band{padding:max(18px,min(3vw,40px)) max(5vw,16px)}
-.in{max-width:1080px;margin:auto}
-h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
-h1{font-size:max(32px,min(5vw,48px))}h2{font-size:max(26px,min(3.6vw,36px))}h3{font-size:21px}
-p{margin:.4em 0;max-width:66ch}
+html,body{height:100%}
+body{margin:0;background:var(--sun);color:var(--ink);font:500 17px/1.4 "Baloo 2",system-ui,sans-serif}
+h1,h2,p{margin:0}h1,h2{line-height:1.08;font-weight:700}
+h1{font-size:max(28px,min(5vw,46px))}h2{font-size:max(24px,min(3.6vw,34px))}h1:focus,h2:focus{outline:0}
 [lang=hi]{font-family:Mukta,"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif;font-weight:600}
-button{font:inherit;font-weight:700;color:inherit;border:0;cursor:pointer;min-height:48px;touch-action:manipulation}
+.pic{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1.15;display:block}
+button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-.btn{background:var(--teal);color:var(--onteal);border-radius:99px;padding:8px 22px}
-.btn.go{background:var(--pink);color:var(--onpink)}
-.btn.soft{background:transparent;color:inherit;border:2px solid;padding:6px 20px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.pick{display:flex;gap:8px;overflow-x:auto;padding:14px 4px 10px;scrollbar-width:thin}
-.pick button{flex:none;background:transparent;border-radius:99px;padding:4px 14px;border:2px solid var(--ink)}
-.pick button[aria-current]{background:var(--ink);color:var(--sun)}
-.line{position:relative;display:flex;justify-content:space-around;gap:6px;margin:16px calc(50% - 50vw) 0;padding:0 max(4vw,10px)}
-.line::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--ink)}
-.line button{position:relative;margin-top:26px;flex:0 1 112px;height:max(72px,min(14vw,104px));background:var(--card);border-radius:10px;font-size:max(34px,min(7vw,56px));line-height:1;padding:6px 0 0;transform-origin:50% -26px;transition:transform .25s}
-.line button:nth-child(odd){transform:rotate(-2.5deg)}.line button:nth-child(even){transform:rotate(2deg)}
-.line button::before{content:"";position:absolute;left:50%;top:-26px;width:12px;height:36px;margin-left:-6px;border-radius:3px;background:var(--teal)}
-.line button[aria-current]{background:var(--pink);color:var(--onpink);transform:none}
-.line button.seen::after{content:"";position:absolute;right:8px;bottom:8px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
-.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px;grid-template-areas:"a b" "c b";grid-template-rows:auto 1fr;align-items:start}
-.ltr{grid-area:a}.five{grid-area:c}.stage .pad{grid-area:b}
-.card{background:var(--card);border-radius:22px;padding:max(16px,min(2.4vw,28px))}
-.say{display:flex;gap:18px;align-items:center}
-#big{font-size:max(104px,min(15vw,168px));line-height:1.15;color:var(--pink);background:none;padding:0 6px;flex:none}
-#rom{font-size:40px;font-weight:700;line-height:1.1}
-.words{margin:10px 0 0;padding:8px 0 0;border-top:3px solid var(--guide);list-style:none}
-.words li+li{margin-top:4px}
-.w{display:flex;align-items:center;width:100%;min-height:56px;padding:3px 6px;border-radius:12px;text-align:left;background:none;font-weight:500;line-height:1.2}
-.w>*{margin-right:12px}.w>:last-child{margin-right:4px}
-.w .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pink);color:var(--onpink);font-weight:700;font-size:16px;line-height:28px;text-align:center}
-.w .e{flex:none;width:44px;font-size:34px;line-height:1.1;text-align:center}
-.w .t{flex:1}.w b{display:block;font-size:27px;line-height:1.3}
-.w svg{flex:none;width:36px;height:36px}
-button.w:active,.w.on{background:var(--guide)}
-@media(hover:hover){button.w:hover{background:var(--guide)}}
-.pic{font-size:72px;line-height:1.1;flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
-.pad{display:flex;flex-direction:column;gap:12px}
-canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:block;width:100%;aspect-ratio:1.25;border-radius:14px;touch-action:none;cursor:crosshair;background:var(--card);box-shadow:inset 0 0 0 3px var(--guide)}
-.bar{height:14px;border-radius:9px;background:var(--guide);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--teal)}
-.next{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
-.tip{background:var(--pink);color:var(--onpink)}
-.tip p{font-size:max(19px,min(2.4vw,24px));line-height:1.35;margin:0}
-.quiz{text-align:center}.quiz p{margin-inline:auto}
-.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:640px;margin:18px auto}
-.opts button{background:var(--guide);border-radius:16px;font-size:max(36px,min(9vw,60px));line-height:1.2;height:max(84px,min(18vw,120px));padding:6px 0 0}
-.opts .yes{background:var(--teal);color:var(--onteal)}.opts .no{opacity:.35}
-#qpic{display:block;margin:10px auto;background:none;min-height:96px;line-height:1.1}
-#msg{min-height:1.6em;font-weight:700;font-size:20px}
-.chart{display:grid;gap:22px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:20px}
-.chart h3{margin-bottom:8px;display:flex;gap:8px;align-items:center}
-.chart svg{width:24px;height:24px;fill:var(--sun)}:root .chart svg{fill:#ffc526}
-.chart div{display:flex;flex-wrap:wrap;gap:6px}
-.chart button{background:#ffffff1c;border-radius:10px;width:56px;height:68px;padding:4px 0;font-size:28px;line-height:1.15}
+a{color:inherit}
+.btn{min-height:52px;border-radius:99px;padding:6px 26px;border:2px solid var(--ink);line-height:1.2}
+.btn.go{background:var(--pink);color:var(--onpink);border-color:var(--pink)}
+.btn.soft{background:transparent}
+.btn.small{min-height:44px;padding:4px 18px}
+#app{height:100%;display:flex;flex-direction:column;overflow:hidden}
+main{flex:1 1 0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 max(4vw,16px)}
+.in{max-width:1080px;margin:0 auto}
+.row{display:flex;align-items:center}
+
+/* home: the lessons hang from one long washing line */
+.hero{justify-content:space-between;padding:18px 0 12px}
+.hero .btn{flex:none;margin-left:16px}
+#who{flex-wrap:wrap;margin:-4px -5px 8px}#who:empty{display:none}#who>*{margin:4px 5px}
+#cont{display:block;width:100%;max-width:440px;margin:0 0 8px;min-height:68px;font-size:22px;text-align:left;padding:8px 26px;border-radius:20px}
+#cont small{display:block;font-size:16px;font-weight:500}
+#map{position:relative;display:grid;margin:0 -6px}
+#map svg.rope{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rope path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.peg{position:relative;text-align:center;padding:26px 3px 10px;line-height:1.15;font-size:15px;align-self:start}
+.cloth{position:relative;display:block;width:1.9em;height:1.82em;margin:0 auto 10px;background:var(--card);border-radius:4px 4px 16px 16px;font-size:max(36px,min(7.6vw,min(8.8vh,70px)));line-height:2em}
+.peg:nth-child(odd) .cloth{transform:rotate(-2.5deg)}.peg:nth-child(even) .cloth{transform:rotate(2deg)}
+.cloth::before,.cloth::after{content:"";position:absolute;top:-10px;width:8px;height:22px;border-radius:3px;background:var(--teal)}
+.cloth::before{left:12px}.cloth::after{right:12px}
+.peg.now .cloth{background:var(--pink);color:var(--onpink);transform:none;box-shadow:0 0 0 5px var(--sun),0 0 0 9px var(--pink)}
+.peg.now{font-weight:700}
+.peg svg.st{position:absolute;right:-14px;bottom:-10px;width:38px;height:38px;z-index:1}
+.st path{fill:var(--star);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+#v-home{min-height:100%;display:flex;flex-direction:column}#v-home>*{flex:none}#v-home>#map{flex:1 0 auto;align-content:space-around}
+.end .cloth i{font-style:normal;font-size:.72em}
+.end .cloth{background:var(--ink);color:var(--sun);font-family:inherit;font-weight:700}
+.foot{flex-wrap:wrap;padding:12px 0 20px;font-size:15px}
+.foot p{flex:1 1 240px;margin:8px 0}.foot .btn{margin-right:16px}
+
+/* a lesson screen: letters on the line, one thing to do, Back and Next */
+#top{flex:none;padding:8px max(4vw,12px) 0;position:relative}
+#top .row{max-width:1080px;margin:auto}
+.home{flex:none;width:48px;height:48px;border-radius:50%;background:var(--card);margin-right:14px}
+.home svg{width:26px;height:26px;display:block;margin:auto;fill:var(--ink)}
+#line{flex:1;display:flex;justify-content:center;position:relative;height:60px}
+#line::before{content:"";position:absolute;left:-60vw;right:-60vw;top:4px;height:5px;background:var(--ink)}
+#line button{position:relative;flex:0 1 64px;height:48px;margin:12px 5px 0;background:var(--card);border-radius:3px 3px 12px 12px;font-size:28px;line-height:52px}
+#line button::before{content:"";position:absolute;left:50%;top:-12px;width:8px;height:20px;margin-left:-4px;border-radius:3px;background:var(--teal)}
+#line button[aria-current]{background:var(--pink);color:var(--onpink)}
+#line .did::after{content:"";position:absolute;right:5px;bottom:5px;width:9px;height:9px;border-radius:50%;background:var(--good)}
+.over{position:relative;z-index:1}
+#top,#app{overflow-x:hidden}
+.view{height:100%;display:flex;flex-direction:column;padding:12px 0 6px;max-width:1080px;margin:0 auto}
+.view>h2{text-align:center;margin-bottom:12px;flex:none}
+#bot{flex:none;padding:8px max(4vw,16px) 14px}
+#bot .row{max-width:1080px;margin:auto;justify-content:space-between}
+#bot .btn{min-width:100px;padding-left:16px;padding-right:16px;white-space:nowrap}
+#next{font-size:20px;min-height:58px}
+#bot .btn{flex:none}
+@media(max-width:350px){#bot .btn{min-width:78px;padding-left:12px;padding-right:12px}#bot #next{font-size:17px}#dots i{width:10px;height:10px;margin:0 2px 3px}#dots{font-size:14px;padding:0 2px}}
+#next.lit{animation:lit .5s 2}
+@keyframes lit{50%{transform:scale(1.08)}}
+#dots{white-space:nowrap;text-align:center;font-size:15px;line-height:1.2;padding:0 6px}
+#dots i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);margin:0 4px 3px}
+#dots i.on{background:var(--ink)}
+
+#tip{flex:none;text-align:center;font-size:15px;line-height:1.3;max-width:60em;margin:10px auto 0}
+.two{flex:1 0 auto;display:grid;grid-template-columns:3fr 2fr;grid-gap:16px;min-height:300px;max-height:700px}
+.card{background:var(--card);border-radius:22px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
+.card:active{background:var(--guide)}
+@media(hover:hover){button.card:hover{background:var(--guide)}}
+.big{font-size:max(130px,min(30vh,min(34vw,270px)));line-height:1.12;color:var(--pink);display:block}
+.rom{font-size:36px;line-height:1.1;display:block}
+.card span{font-weight:500}.card .rom,.card b{font-weight:700}
+.hw{font-size:38px;line-height:1.3;display:block}
+.two .pic{font-size:max(72px,min(15vh,120px))}
+.spk{width:44px;height:44px;margin-top:8px;flex:none}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;grid-gap:12px;max-height:none;min-height:310px}
+ #w1{flex-direction:row;text-align:left}#w1 .pic{font-size:72px;margin-right:16px}#w1 .spk{margin:0 0 0 16px}#big .spk{width:38px;height:38px;margin-top:4px}.big{font-size:max(96px,min(20vh,220px))}}
+
+#slate{flex:1 1 0;min-height:150px;background:var(--card);border-radius:22px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas{display:block;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bar{flex:none;height:12px;border-radius:9px;background:var(--guide);overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.tools{flex:none;justify-content:center;padding-top:4px}.tools .btn{flex:none;margin:0 5px}
+/* fixed height: if the pad moved when the words change, it would break the stroke being drawn */
+.view>#tmsg{height:44px;font-size:22px;line-height:44px;margin-bottom:8px;overflow:hidden}
+@media(max-width:600px){.view>#tmsg{height:52px;font-size:19px;line-height:26px;display:flex;align-items:center;justify-content:center}}
+
+.five{flex:1 0 auto;display:grid;grid-gap:12px;grid-template-columns:repeat(5,minmax(0,1fr));max-height:520px}
+.five .card{position:relative;padding:14px 6px}
+.five .pic{font-size:max(52px,min(7vw,84px))}
+.five .hw{font-size:max(27px,min(3vw,34px))}
+.five .on{box-shadow:0 0 0 4px var(--pink)}
+.five .spk{width:34px;height:34px;margin-top:6px}
+.five .heard .spk circle{fill:var(--good)}
+@media(max-width:860px){.five{grid-template-columns:repeat(6,minmax(0,1fr));max-height:640px}.five .card{grid-column:span 2}.five .card:nth-child(4){grid-column:2/span 2}}
+@media(max-width:600px){.five{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;max-height:none}.five .card,.five .card:nth-child(4){grid-column:auto;padding:6px}.five .card:first-child{grid-column:1/-1;flex-direction:row}.five .card:first-child .pic{margin-right:18px}.five .card:first-child .spk{margin:0 0 0 18px}.five .pic{font-size:46px}.five .hw{font-size:26px;line-height:1.25}.five .spk{width:28px;height:28px;margin-top:3px}.five .card{line-height:1.2}}
+
+#quiz{height:auto;min-height:100%;align-items:center;text-align:center;justify-content:center}
+#qpic{font-size:max(96px,min(20vh,160px));line-height:1.1;min-height:100px}
+#qpic svg{width:max(96px,min(18vh,150px));height:max(96px,min(18vh,150px));display:block;margin:auto}
+#quiz>*{flex:none}
+#qt{font-size:19px;margin:10px 0 16px;max-width:34em}
+#opts{display:grid;grid-gap:12px;width:100%;max-width:640px}
+#opts button{background:var(--card);border-radius:16px;font-size:max(40px,min(9vw,64px));height:max(88px,min(18vw,130px));line-height:1.3;padding-top:6px}
+#opts .yes{background:var(--good);color:var(--card)}#opts .no{opacity:.4}
+#msg{min-height:2.8em;margin-top:12px;font-weight:700;font-size:19px}
+.won svg{animation:pop .7s}
+@keyframes pop{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.2)}}
+
+.page{padding:16px 0 32px}
+.page h2{margin:26px 0 8px;font-size:24px}.page p{max-width:66ch;margin:6px 0}
+.chart{display:grid;grid-gap:18px 32px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:14px}
+.chart h2{font-size:19px;margin:0 0 6px}
+.chart button{background:var(--card);border-radius:10px;width:56px;height:66px;margin:0 6px 6px 0;font-size:28px;line-height:1.2}
+.chart .st{width:22px;height:22px;vertical-align:-4px;margin-left:6px}
 .chart small{display:block;font:500 14px/1.2 "Baloo 2",sans-serif}
-.deep{background:var(--deep);color:var(--ondeep)}
-.notes{display:grid;gap:14px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:16px}
-.fine{font-size:15px}a{color:inherit}
-@media(max-width:680px){.stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c";grid-template-rows:none}.next .btn{padding:8px 16px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* Safari before 14.1 has no gap in flex rows */
-.nogap .row{margin-left:-5px;margin-right:-5px}.nogap .row>*{margin:5px}
-.nogap .pick>*+*{margin-left:8px}.nogap .line>*+*{margin-left:6px}.nogap .say>*+*{margin-left:18px}
-.nogap .pad>*+*{margin-top:12px}.nogap .next>*+*{margin-left:10px}.nogap .chart h3>*+*{margin-left:8px}.nogap .chart div>*{margin:0 6px 6px 0}
-#who{margin-top:12px}#who:empty{display:none}
+.notes{display:grid;grid-gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.panel{background:var(--card);border-radius:22px;padding:18px 22px;margin-top:14px}.panel h2{margin-top:0}.panel .btn{margin-top:10px}
+@media(max-height:520px) and (min-width:600px){.view{padding-top:4px}.view>h2{display:none}.view>#tmsg{display:block;height:26px;line-height:26px;font-size:18px;margin-bottom:4px}.bar{margin:5px 0 2px}.tools{padding:0}#slate{min-height:110px}.view .five{grid-template-columns:repeat(5,minmax(0,1fr))}.view .five .card,.view .five .card:nth-child(4){grid-column:auto;padding:4px}#quiz #qh{display:block;font-size:20px;margin-bottom:4px}#quiz #qpic,#quiz #qpic svg{font-size:58px;height:64px;width:auto;min-height:0}#quiz #qt{font-size:16px;margin:4px 0 8px}#opts button{height:74px;font-size:38px}#quiz #msg{min-height:1.4em;margin-top:6px;font-size:17px}.two{min-height:200px}.big{font-size:100px}.spk{display:none}.two .pic{font-size:52px}#top{padding-top:4px}#bot{padding-bottom:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#pdlg button,#who button{min-height:48px}
+#pdlg h2{font-size:max(26px,min(3.6vw,36px))}#pdlg h3{font-size:21px;line-height:1.08}#pdlg p{margin:.4em 0;max-width:66ch}#pdlg .fine{font-size:15px}
 #who .kid{background:transparent;border-radius:99px;padding:4px 16px;border:2px solid var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #who .kid[aria-pressed=true]{background:var(--ink);color:var(--sun)}
-#who .par{margin-left:auto;background:none;text-decoration:underline;text-underline-offset:4px;padding:6px 4px}
 #pdlg{width:min(720px,100vw - 20px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow:auto;border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:max(18px,min(4vw,32px))}
 #pdlg::backdrop{background:#240820b3}
 #pdlg .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -105,7 +163,7 @@ canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;disp
 #pdlg input:not([type=checkbox]){display:block;font:inherit;color:inherit;background:transparent;border:2px solid var(--ink);border-radius:12px;padding:8px 14px;min-height:48px;width:min(100%,300px);margin-top:4px}
 #pdlg input.pin{letter-spacing:.5em;font-size:24px;width:170px}
 #pdlg .tick{display:flex;gap:10px;align-items:center;font-weight:500}#pdlg .tick input{width:24px;height:24px;flex:none;accent-color:var(--teal)}
-#pdlg .row{margin-top:16px}
+#pdlg .row{flex-wrap:wrap;margin:11px -5px 0}#pdlg .row>*{margin:5px}
 #pdlg .err{min-height:1.5em;font-weight:700;color:var(--pink)}
 #pdlg .tabs button{background:transparent;border-radius:99px;padding:4px 16px;border:2px solid var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #pdlg .tabs [aria-pressed=true]{background:var(--ink);color:var(--card)}
@@ -129,67 +187,75 @@ canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;disp
 .nogap #pdlg .key>*{margin:0 18px 6px 0}.nogap #pdlg .key .lt{margin-right:8px}
 </style>
 <script>
-/* mark browsers that ignore gap in flex rows */
+/* mark browsers that ignore gap in flex rows (Safari before 14.1), for the parents' window */
 document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
 d.appendChild(document.createElement('i'));d.appendChild(document.createElement('i'));document.body.appendChild(d);if(d.scrollHeight!==1)document.documentElement.classList.add('nogap');document.body.removeChild(d)});
 </script>
 </head>
 <body>
-<header class="band" style="padding-bottom:26px"><div class="in">
-<h1>Learn the Hindi letters</h1>
-<p>Hindi letters hang from a line, like washing. Tap one to hear it, then trace it.</p>
-<div class="row" id="who"></div>
-<nav class="pick" id="pick" aria-label="Lessons"></nav>
-<div class="line" id="line"></div>
-
-<section id="learn">
-<div class="stage">
-<div class="card ltr">
-<div class="say"><button id="big" lang="hi" aria-label="Hear the letter"></button><div><div id="rom"></div><p id="hint"></p><button class="btn" id="hearL">Hear the letter</button></div></div>
-</div>
-<div class="card five">
-<h3 id="wh"></h3>
-<ol class="words" id="words"></ol>
-<p id="mute" class="fine"></p>
-</div>
-<div class="card pad">
-<div class="row" style="justify-content:space-between"><h3>Trace it</h3><div class="row"><button class="btn" id="watch" hidden>Watch again</button><button class="btn soft" id="clear">Start again</button></div></div>
-<canvas id="cv" role="img" aria-label="Tracing pad"></canvas>
-<div class="bar"><i id="fill"></i></div>
-<div id="tmsg" aria-live="polite"></div>
-</div>
-</div>
-<div class="next"><button class="btn soft" id="prev">Back</button><button class="btn go" id="next">Next letter</button></div>
-</section>
-
-<section id="quiz" class="card quiz" style="margin-top:24px" hidden>
-<h2 id="qh"></h2>
-<button id="qpic" class="pic"></button>
-<p id="qt"></p>
-<div class="opts" id="opts"></div>
-<div id="msg" aria-live="polite"></div>
-<div class="row" style="justify-content:center;margin-top:8px"><button class="btn soft" id="qback">Back to the letters</button><button class="btn go" id="qnext" hidden></button></div>
-</section>
+<div id="app">
+<header id="top" hidden><div class="row">
+<button class="home over" id="home" aria-label="Back to the lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 1.500 12H5v9h5.500v-6h3v6H19v-9h3.500z"/></svg></button>
+<nav id="line" aria-label="Letters in this lesson"></nav>
 </div></header>
 
-<section class="band tip"><div class="in"><p id="tip"></p></div></section>
+<main id="main">
+<section id="v-home" class="in">
+<div class="row hero"><h1 tabindex="-1">Learn the Hindi letters</h1><button class="btn small" data-go="parents">For parents</button></div>
+<div class="row" id="who"></div>
+<button class="btn go" id="cont"></button>
+<div id="map"></div>
+<div class="row foot"><button class="btn" data-go="letters">All letters</button><p>Voices: University of Texas at Austin, CC BY 4.0. See the <a href="#parents">credits</a>.</p></div>
+</section>
 
-<section class="band deep"><div class="in">
-<h2>All the letters</h2>
-<p id="stars"></p>
+<section id="v-hear" class="view" hidden>
+<h2 tabindex="-1">Tap to hear it, then say it aloud</h2>
+<div class="two"><button class="card" id="big"></button><button class="card" id="w1"></button></div>
+<p id="tip"></p>
+</section>
+
+<section id="v-trace" class="view" hidden>
+<h2 tabindex="-1" id="tmsg" aria-live="polite"></h2>
+<div id="slate"><canvas id="cv" role="img"></canvas></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="row tools"><button class="btn small" id="watch">Watch again</button><button class="btn small" id="clear">Start again</button></div>
+</section>
+
+<section id="v-words" class="view" hidden>
+<h2 tabindex="-1" id="wh"></h2>
+<div class="five" id="words"></div>
+</section>
+
+<section id="v-quiz" class="view" hidden>
+<div id="quiz" class="view">
+<h2 tabindex="-1" id="qh"></h2>
+<button id="qpic" class="pic"></button><p id="qt"></p><div id="opts"></div><p id="msg" aria-live="polite"></p>
+</div></section>
+
+<section id="v-letters" class="in page" hidden>
+<div class="row"><button class="btn small" data-go="home" style="margin-right:16px">Back</button><h1 tabindex="-1">All the letters</h1></div>
+<p>Tap a letter to go to it.</p>
 <div class="chart" id="chart"></div>
-</div></section>
+</section>
 
-<section class="band"><div class="in">
-<h2>For parents and teachers</h2>
+<section id="v-parents" class="in page" hidden>
+<div class="row"><button class="btn small" data-go="home" style="margin-right:16px">Back</button><h1 tabindex="-1">For parents</h1></div>
+<div class="panel"><h2>Each child’s progress</h2>
+<p>Sign in to give each child their own progress on every device. A PIN keeps this view for you. The lessons work without signing in too.</p>
+<button class="btn go par" id="popen" hidden></button></div>
 <div class="notes">
-<div><h3>Take it slowly</h3><p>One lesson has four to six letters. That is plenty for a sitting of about ten minutes. Go over the last lesson before starting a new one.</p></div>
-<div><h3>Say it aloud together</h3><p>Every plain consonant carries a small “a” sound, so क is “ka”, not “kay”. Repeat each letter after the speaker, then say the example words.</p></div>
-<div><h3>Write it on paper too</h3><p>The usual habit is to write the body of a letter first, from left to right, and draw the top line last. The tracing pad shows the strokes in order and checks each one.</p></div>
-<div><h3>What comes next</h3><p>After the letters come matras, the small signs that add a vowel to a consonant: क with आ becomes का. You will spot them in the example words here.</p></div>
+<div><h2>Take it slowly</h2><p>One lesson has four to six letters. That is plenty for a sitting of about ten minutes. Go over the last lesson before starting a new one.</p></div>
+<div><h2>Say it aloud together</h2><p>Every plain consonant carries a small “a” sound, so क is “ka”, not “kay”. Repeat each letter after the speaker, then say the example words.</p></div>
+<div><h2>Write it on paper too</h2><p>The usual habit is to write the body of a letter first, from left to right, and draw the top line last. The tracing pad shows the strokes in order and checks each one.</p></div>
+<div><h2>What comes next</h2><p>After the letters come matras, the small signs that add a vowel to a consonant: क with आ becomes का.</p></div>
 </div>
-<p class="fine">The voices are real people, from the University of Texas at Austin: letters from <a href="https://hindi.la.utexas.edu/resources/pronouncing-the-hindi-alphabet/">Pronouncing the Hindi Alphabet</a> by Mansi Bajaj, words from <a href="https://hindi.la.utexas.edu/resources/glossaries-alive/">Glossaries Alive</a> and <a href="https://hindi.la.utexas.edu/resources/spoken-thesaurus/">A Spoken Thesaurus</a> by Rupert Snell and Neha Ladha. All are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and were cut into single letters and words here. The stroke order follows the handwriting videos in <a href="https://hindi.la.utexas.edu/resources/the-hindi-script/">The Hindi Script</a>. Seven letters and 55 words were recorded for this page. English sound hints are only close matches. Stars are kept on this device, or in the parent account if you sign in. <a href="privacy.html">What this site stores</a>.</p>
-</div></section>
+<h2>Credits</h2>
+<p>The voices are real people, most of them from the University of Texas at Austin: letters from <a href="https://hindi.la.utexas.edu/resources/pronouncing-the-hindi-alphabet/">Pronouncing the Hindi Alphabet</a> by Mansi Bajaj, words from <a href="https://hindi.la.utexas.edu/resources/glossaries-alive/">Glossaries Alive</a> and <a href="https://hindi.la.utexas.edu/resources/spoken-thesaurus/">A Spoken Thesaurus</a> by Rupert Snell and Neha Ladha. All are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and were cut into single letters and words here. The stroke order follows the handwriting videos in <a href="https://hindi.la.utexas.edu/resources/the-hindi-script/">The Hindi Script</a>. Seven letters and 55 words were recorded for this page. English sound hints are only close matches. Stars are kept on this device, or in the parent account if you sign in. <a href="privacy.html">What this site stores</a>.</p>
+</section>
+</main>
+
+<footer id="bot" hidden><div class="row"><button class="btn" id="back">Back</button><div id="dots"></div><button class="btn" id="next"></button></div></footer>
+</div>
 
 <script src="letters.js"></script>
 <script src="strokes.js"></script>
@@ -197,281 +263,176 @@ d.appendChild(document.createElement('i'));d.appendChild(document.createElement(
 <script src="progress.js"></script>
 <script src="words.js" defer></script>
 <script>
-(function(){
-const $=i=>document.getElementById(i),KEY='hindi-letters-v1';
+const $=i=>document.getElementById(i),KEY='hindi-letters-v1',PLACE='hindi-step-v1',LAST=LESSONS.length-1;
+const STEPS=['hear','trace','words'],STEP={hear:'Hear',trace:'Trace',words:'Words'};
+/* what is remembered: lesson l and letter i to continue from, letters opened, traced and missed, stars.
+   progress.js keeps the same record for each child when a parent is signed in. */
 const none={l:0,i:0,seen:{},traced:{},stars:{},tricky:{}};
-let S={...none},Q=null;
-try{const o=window.Progress&&Progress.load()||JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch(e){}
+let S=Object.assign({},none),Q=null;
+const known=s=>{S=Object.assign({},none,s);if(!LESSONS[S.l]||!LESSONS[S.l].letters[S.i])S.l=S.i=0};
+try{known(window.Progress&&Progress.load()||JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const save=()=>{if(!(window.Progress&&Progress.save(S)))try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const L=()=>LESSONS[S.l],cur=()=>L().letters[S.i];
-const star='<svg viewBox="0 0 24 24" role="img" aria-label="Star earned"><path d="M12 1.5l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 18.1l-6.6 3.7 1.5-7.4L1.300 9.300l7.500-.9z"/></svg>';
+/* where we are: v is the view, l the lesson, i the letter */
+let at={v:'home',l:0,i:0};
+const L=()=>LESSONS[at.l].letters,cur=()=>L()[at.i];
+const STAR='<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Star earned"><path d="M12 1.500l3.200 6.900 7.500.9-5.600 5.100 1.500 7.400L12 18.100l-6.600 3.700 1.500-7.400L1.300 9.300l7.500-.9z"/></svg>';
+const SPK='<svg class="spk" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="var(--teal)"/><path d="M24 40h12l16-13v42L36 56H24z" fill="var(--onteal)"/><path d="M60 38q8 10 0 20M67 30q14 18 0 36" fill="none" stroke="var(--onteal)" stroke-width="5" stroke-linecap="round"/></svg>';
 
-/* Sound goes through Web Audio: Safari is unreliable with <audio> and in-page files, and may refuse a sound
-   that doesn't start on a tap. An <audio> element is the backup. */
+/* Sound goes through Web Audio, since Safari is unreliable with <audio>; an <audio> element is the backup */
 const AC=window.AudioContext||window.webkitAudioContext,au=new Audio(),bufs={};
 let ac=null,src=null,turn=0;
-const bytes=n=>Uint8Array.from(atob(CLIPS[n]),c=>c.charCodeAt(0)).buffer;
 function wake(){if(!AC)return;
- if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} /* iPhone: play even with the silent switch on */
-  ac=new AC()}
+ if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=new AC()}
  if(ac.state!=='running'){const p=ac.resume();if(p)p.catch(()=>{})}}
 for(const t of['touchend','pointerup','click','keydown'])addEventListener(t,wake,true);
-function hush(){turn++;waiting='';try{if(src)src.stop()}catch(e){}src=null;au.pause()}
+function hush(){turn++;try{if(src)src.stop()}catch(e){}src=null;au.pause()}
 function sound(n){
  hush();const mine=turn,backup=()=>{if(mine!==turn)return;au.src='data:audio/mpeg;base64,'+CLIPS[n];au.play().catch(()=>{})};
  try{wake()}catch(e){ac=null}
  if(!ac)return backup();
- if(!bufs[n])bufs[n]=new Promise((ok,no)=>{const p=ac.decodeAudioData(bytes(n),ok,no);if(p)p.catch(no)});
- bufs[n].then(b=>{
-  if(mine!==turn)return;src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start()}).catch(backup)}
-/* some letters or words have no recording: play the other one, or stay quiet if both are missing */
-const hasL=(l,i)=>!!CLIPS[`${l+1}-${i+1}-l`];
-const hasW=(l,i)=>!!CLIPS[`${l+1}-${i+1}-w`];
-/* all five example words of a letter, in one shape: [word, say it, meaning, picture, place, recorded] */
-const words=(l,i)=>{const r=LESSONS[l].letters[i];return[[r[3],r[4],r[5],r[6],r[7],hasW(l,i)?1:0]].concat(r[8]||[])};
+ if(!bufs[n])bufs[n]=new Promise((ok,no)=>{const b=Uint8Array.from(atob(CLIPS[n]),c=>c.charCodeAt(0)).buffer,p=ac.decodeAudioData(b,ok,no);if(p)p.catch(no)});
+ bufs[n].then(b=>{if(mine!==turn)return;src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start()}).catch(backup)}
+
+const clip=(l,i,k)=>`${l+1}-${i+1}-${k}`,play=k=>speak(clip(at.l,at.i,k));
 /* the sounds for words 2 to 5 arrive a little after the page: remember a tap made before then */
 let waiting='';
-function sayWord(n){const k=`${S.l+1}-${S.i+1}-w${n?n+1:''}`;
- for(const b of $('words').querySelectorAll('.on'))b.classList.remove('on');
- $('words').children[n].firstElementChild.classList.add('on');
- if(CLIPS[k])sound(k);else{hush();waiting=k}}
-window.wordsReady=()=>{const k=waiting;if(k)sound(k)};
-const SPK='<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="var(--teal)"/><path d="M24 40h12l16-13v42L36 56H24z" fill="var(--onteal)"/><path d="M60 38q8 10 0 20M67 30q14 18 0 36" fill="none" stroke="var(--onteal)" stroke-width="5" stroke-linecap="round"/></svg>';
-function list(){
- const r=cur(),ws=words(S.l,S.i),dot=ws.some(w=>w[4]===2);
- $('wh').innerHTML=`Five words ${ws.some(w=>w[4])?'with':'that start with'} <span lang="hi">${r[0]}</span>`+(dot?' as a dot':'');
- $('words').innerHTML=ws.map((w,n)=>{const t=w[5]?'button':'div';
-  return`<li><${t} class="w" data-n="${n}"><span class="n">${n+1}</span><span class="e pic" aria-hidden="true">${w[3]}</span><span class="t"><b lang="hi">${w[0]}</b>${w[1]}, ${w[2]}</span>${w[5]?SPK:''}</${t}></li>`}).join('');
- $('mute').textContent=(dot?'Listen for this sound where the dot is. ':'')+(ws.some(w=>w[5])?'Tap a word to hear it. ':'')+(ws.some(w=>!w[5])?'Words with no speaker have no recording yet. Ask someone who speaks Hindi to say them.':'')}
-const play=(l,i,k)=>{if(k==='l'&&!hasL(l,i))k='w';else if(k==='w'&&!hasW(l,i))k='l';const n=`${l+1}-${i+1}-${k}`;CLIPS[n]?sound(n):hush()};
+function speak(n){waiting='';if(CLIPS[n])sound(n);else{hush();waiting=n}}
+window.wordsReady=()=>{const n=waiting;waiting='';if(CLIPS[n])sound(n)};
 
-/* tracing pad: compares the child's strokes with the printed letter */
-const cv=$('cv'),cx=cv.getContext('2d'),ink=document.createElement('canvas'),ix=ink.getContext('2d',{willReadFrequently:true}),
- mask=document.createElement('canvas'),mx=mask.getContext('2d',{willReadFrequently:true});
-/* for browsers without aspect-ratio or ResizeObserver */
-const shapes=!!(window.CSS&&CSS.supports&&CSS.supports('aspect-ratio','1'));let refit=null;
-let G=null,W=0,H=0,last=null,done=false,dirty=false,need=[];
-const col=n=>{const p=document.createElement('i');p.style.color=`var(${n})`;cv.after(p);const c=getComputedStyle(p).color;p.remove();return c};
-function drawPad(){
- cx.clearRect(0,0,W,H);
- if(G)return drawGuided();
- cx.drawImage(mask,0,0);cx.globalCompositeOperation='source-in';cx.fillStyle=col('--guide');cx.fillRect(0,0,W,H);
- cx.globalCompositeOperation='source-over';cx.drawImage(ink,0,0)}
-function resetPad(){
- const was=G&&G.play&&G.ch;stopDemo();G=null;
- const r=cv.clientWidth;if(!r)return;
- W=Math.round(r*1.5);H=Math.round(W/1.25);
- for(const c of[cv,ink,mask]){c.width=W;c.height=H}
- const ch=cur()[0];let f=H*.8;
- const font=()=>mx.font=`600 ${f}px Mukta,"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif`;font();
- let m=mx.measureText(ch);
- const k=Math.min(1.25,W*.84/(m.actualBoundingBoxLeft+m.actualBoundingBoxRight),H*.8/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent));
- f*=k;font();m=mx.measureText(ch);
- mx.fillText(ch,(W-m.actualBoundingBoxRight+m.actualBoundingBoxLeft)/2,(H+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
- const d=mx.getImageData(0,0,W,H).data;need=[];
- for(let y=2;y<H;y+=5)for(let x=2;x<W;x+=5)if(d[(y*W+x)*4+3]>128)need.push((y*W+x)*4+3);
- done=dirty=false;last=null;$('fill').style.width=0;$('watch').hidden=!STROKES[ch];
- if(STROKES[ch])return startGuided(ch,was===ch);
- $('tmsg').textContent='Use a finger, pen or mouse. Cover the whole letter.';drawPad()}
-const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
-function stroke(e){const p=at(e);ix.strokeStyle=col('--pink');ix.lineWidth=H*.085;ix.lineCap=ix.lineJoin='round';
- ix.beginPath();ix.moveTo(...(last||p));ix.lineTo(p[0]+.1,p[1]);ix.stroke();last=p;dirty=true;drawPad()}
-function letterDone(){done=true;S.traced[cur()[0]]=1;save();$('tmsg').textContent='Well done! शाबाश! (shaa-baash)';play(S.l,S.i,'l')}
-function check(){
- last=null;if(!need.length||done||!dirty)return;
- const d=ix.getImageData(0,0,W,H).data;let hit=0,tot=0;
- for(const n of need)if(d[n]>100)hit++;
- for(let y=2;y<H;y+=5)for(let x=2;x<W;x+=5)if(d[(y*W+x)*4+3]>100)tot++;
- const c=hit/need.length,messy=tot>need.length*2.4;
- $('fill').style.width=Math.min(100,c/.85*100)+'%';
- if(messy)$('tmsg').textContent='Lots of colour! Tap Start again and stay close to the letter.';
- else if(c>=.85)letterDone();
- else $('tmsg').textContent=c>.5?'Nearly there. Fill the pale parts.':'Good start. Keep going.'}
+/* each screen has a name after the # so the browser's own Back works: home, lesson-1-letter-2-trace, lesson-1-quiz ... */
+const spotName=(l,i,v)=>`lesson-${l+1}-letter-${i+1}-${v}`;
+const nameOf=a=>STEP[a.v]?spotName(a.l,a.i,a.v):a.v==='quiz'?`lesson-${a.l+1}-quiz`:a.v;
+function parse(h){const m=/^lesson-(\d+)(?:-(quiz)|-letter-(\d+)-(hear|trace|words))?$/.exec(h),l=m?m[1]-1:0,i=m&&m[3]?m[3]-1:0;
+ if(m&&LESSONS[l]&&LESSONS[l].letters[i])return{v:m[2]||m[4]||'hear',l,i};
+ return{v:h==='letters'||h==='parents'?h:'home',l:0,i:0}}
+function go(name,quiet){
+ at=parse(name);const v=at.v,step=!!STEP[v];
+ waiting='';hush();stopDemo();
+ for(const s of $('main').children)s.hidden=s.id!=='v-'+v;
+ $('top').hidden=$('bot').hidden=!step&&v!=='quiz';
+ if(step||v==='quiz'){S.l=at.l;S.i=step?at.i:L().length-1;S.seen[L()[S.i][0]]=1;save();try{localStorage.setItem(PLACE,nameOf(step?at:{v:'words',l:S.l,i:S.i}))}catch(e){}}
+ if(location.hash.slice(1)!==nameOf(at)&&!(quiet&&v==='home'))location.hash=nameOf(at);
+ $('main').scrollTop=0;
+ ({home,hear,trace,words,quiz:startQuiz,letters,parents(){}})[v]();
+ if(step)bars();
+ const h=$('v-'+v).querySelector('h1,h2');if(h&&!quiet)h.focus({preventScroll:true})}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1)||'home';if(nameOf(parse(h))!==nameOf(at))go(h)});
 
-/* Stroke by stroke: used for the letters in strokes.js. The pad is 1000 units wide there.
-   G.s is the stroke being written, G.p how far along it the child has got (one step is 10 units). */
-const NEAR=95,AHEAD=13;
-const pts={},path=d=>pts[d]||(pts[d]=(()=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',d);
- const n=Math.round(e.getTotalLength()/10);return Array.from({length:n+1},(_,i)=>{const q=e.getPointAtLength(e.getTotalLength()*i/n);return[q.x,q.y]})})());
-const calm=matchMedia('(prefers-reduced-motion:reduce)'),shown={};
-let demo=0;
-/* does this font file cover अ (U+0905)? */
-const hasA=u=>!u||u.split(',').some(x=>{const m=/U[+]([0-9a-f]+)(?:-([0-9a-f]+))?/i.exec(x);return m&&parseInt(m[1],16)<=0x905&&parseInt(m[2]||m[1],16)>=0x905});
-let gotMukta=false,fontsDone=!document.fonts;
-const mukta=()=>gotMukta||[...document.fonts||[]].some(f=>/Mukta/.test(f.family)&&f.status==='loaded'&&hasA(f.unicodeRange));
-function startGuided(ch,again){
- G={ch,all:STROKES[ch].map(path),s:0,p:0,line:[],pen:false,play:null};
- if(!mukta()){ /* another font has other shapes, so draw the letter from the strokes */
-  mx.clearRect(0,0,W,H);for(const a of G.all)trail(mx,a,a.length-1,W*.075,'#000')}
- say();drawPad();
- if((again||!calm.matches&&!shown[ch])&&(mukta()||fontsDone)&&!$('learn').hidden){shown[ch]=1;runDemo()}
- $('watch').textContent=shown[ch]?'Watch again':'Watch'}
-const isDot=()=>G.all[G.s].length<5;
-const say=t=>$('tmsg').textContent=t||`Stroke ${G.s+1} of ${G.all.length}. ${isDot()?`Tap the dot with the ${G.s+1} on it.`:'Start at the dot and follow the arrows.'}`;
-function trail(c,a,to,w,colour){const k=W/1000;c.strokeStyle=colour;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();
- for(let i=0;i<=to;i++)c.lineTo(a[i][0]*k,a[i][1]*k);if(!to)c.lineTo(a[0][0]*k+.1,a[0][1]*k);c.stroke()}
-/* colours in the letter itself along a stroke, and nothing outside it */
-const tint=document.createElement('canvas'),tx=tint.getContext('2d');
-function fillAlong(parts){
- if(tint.width!==W||tint.height!==H){tint.width=W;tint.height=H}
- tx.globalCompositeOperation='source-over';tx.clearRect(0,0,W,H);
- for(const[a,to,colour]of parts)trail(tx,a,to,W*.1,colour);
- tx.globalCompositeOperation='destination-in';tx.drawImage(mask,0,0);cx.drawImage(tint,0,0)}
-function dot(q,n,big){const k=W/1000,r=(big?34:22)*k;cx.beginPath();cx.arc(q[0]*k,q[1]*k,r,0,7);
- cx.fillStyle=col(big?'--pink':'--card');cx.fill();cx.lineWidth=5*k;cx.strokeStyle=col(big?'--card':'--pink');cx.stroke();
- cx.fillStyle=col(big?'--onpink':'--pink');cx.font=`700 ${(big?44:28)*k}px "Baloo 2",system-ui,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(n,q[0]*k,q[1]*k+3*k)}
-function arrows(a,from){const k=W/1000;cx.strokeStyle=col('--pink');cx.lineCap=cx.lineJoin='round';
- cx.lineWidth=5*k;cx.setLineDash([1,16*k]);cx.beginPath();for(let i=from;i<a.length;i++)cx.lineTo(a[i][0]*k,a[i][1]*k);cx.stroke();cx.setLineDash([]);
- cx.lineWidth=9*k;for(let i=from+8;i<a.length;i+=11){const[x,y]=a[i],b=a[i-2],t=Math.atan2(y-b[1],x-b[0]);
-  cx.beginPath();for(const d of[2.4,0,-2.4])cx.lineTo((x+(d?22*Math.cos(t+d):0))*k,(y+(d?22*Math.sin(t+d):0))*k);cx.stroke()}}
-function drawGuided(){
- cx.save();cx.drawImage(mask,0,0);cx.globalCompositeOperation='source-in';cx.fillStyle=col('--guide');cx.fillRect(0,0,W,H);cx.restore();
- cx.save();const k=W/1000,D=G.play;
- if(D){const a=G.all[D.s];
-  fillAlong(G.all.slice(0,D.s+1).map((q,i)=>[q,i<D.s?q.length-1:Math.floor(D.p),col('--pink')]));
-  dot(a[0],D.s+1,true);const q=a[Math.floor(D.p)];cx.font=`${150*k}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
-  cx.textAlign='center';cx.textBaseline='top';cx.fillStyle=col('--ink');cx.fillText('👆',(q[0]+14)*k,(q[1]-4)*k);cx.restore();return}
- const good=col('--good');
- fillAlong(G.all.slice(0,G.s).map(q=>[q,q.length-1,good]));
- if(!done){
-  for(let i=G.all.length-1;i>G.s;i--)if(G.all[G.s].every(q=>gap(q,G.all[i][0])>45))dot(G.all[i][0],i+1,false);
-  arrows(G.all[G.s],G.p);
-  if(G.line.length){cx.strokeStyle=col('--pink');cx.lineWidth=H*.06;cx.lineCap=cx.lineJoin='round';
-   for(const l of G.line){cx.beginPath();for(const q of l)cx.lineTo(q[0]*k,q[1]*k);if(l.length===1)cx.lineTo(l[0][0]*k+.1,l[0][1]*k);cx.stroke()}}
-  if(!G.pen)dot(G.all[G.s][G.p],G.s+1,true)}
- cx.restore()}
-const gap=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-function progress(){const n=G.all.reduce((t,a)=>t+a.length,0),at=G.all.slice(0,G.s).reduce((t,a)=>t+a.length,0)+G.p;$('fill').style.width=(done?100:at/n*100)+'%'}
-function retry(t){G.line=[];G.p=0;G.pen=false;last=null;say(t);progress();drawPad()}
-function guidedDown(q){
- if(done)return;
- if(gap(q,G.all[G.s][G.p])>NEAR){G.pen=false;last=null;say(G.p?'Keep going from the dot.':`Try from the dot with the ${G.s+1} on it.`);return}
- G.pen=true;last=q;G.line.push([q]);say();guidedStep(q);progress();drawPad()}
-function guidedStep(q){
- const a=G.all[G.s];let best=G.p,d=1e9;
- for(let i=G.p;i<=Math.min(a.length-1,G.p+AHEAD);i++){const g=gap(q,a[i]);if(g<d-.01){d=g;best=i}}
- if(d>NEAR){retry('Almost! Try from the dot, and follow the arrows.');return false}
- G.p=best;dirty=true;
- if(best<a.length-3)return true;
- strokeDone();return false}
-function strokeDone(){
- G.s++;G.p=0;G.line=[];G.pen=false;last=null;
- if(G.s===G.all.length)letterDone();else say(`Good! Now stroke ${G.s+1} of ${G.all.length}${isDot()?': tap the dot':''}.`)}
-function guidedMove(q){
- const f=last,n=Math.max(1,Math.ceil(gap(f,q)/10));
- for(let i=1;i<=n;i++){const m=[f[0]+(q[0]-f[0])*i/n,f[1]+(q[1]-f[1])*i/n];if(G.line.length)G.line[G.line.length-1].push(m);last=m;if(!guidedStep(m))break}
- progress();drawPad()}
-function guidedUp(){if(!G.pen)return;
- if(G.p>=G.all[G.s].length*.67&&G.p>=G.all[G.s].length-8){strokeDone();progress();return drawPad()} /* stopping a little short is fine */
- G.pen=false;last=null;if(!done)say('Keep going from the dot.');drawPad()}
-function stopDemo(){cancelAnimationFrame(demo);demo=0;if(G)G.play=null}
-function runDemo(){
- stopDemo();const g=G;if(!g)return;Object.assign(g,{s:0,p:0,line:[],pen:false});done=dirty=false;last=null;progress();
- g.play={s:0,p:0};say('Watch how it is written.');$('watch').textContent='Watch again';shown[g.ch]=1;let t0=0,wait=500;
- const tick=t=>{if(G!==g||!g.play)return;const dt=Math.min(50,t-(t0||t));t0=t;
-  if(wait>0)wait-=dt;else{const a=g.all[g.play.s];g.play.p=Math.min(a.length-1,g.play.p+dt*.045);
-   if(g.play.p===a.length-1){if(g.play.s===g.all.length-1){if(g.end){g.end=0;stopDemo();say('Your turn. Start at the dot and follow the arrows.');return drawPad()}g.end=1;wait=900}else{g.play={s:g.play.s+1,p:0};wait=400}}}
-  drawPad();demo=requestAnimationFrame(tick)};
- g.end=0;drawPad();demo=requestAnimationFrame(tick)}
-$('watch').onclick=()=>{if(!G)return;runDemo()};
+/* where Continue leads: the last screen, or the next lesson when that one is finished */
+const nextOpen=()=>{for(let n=1;n<=LAST+1;n++){const l=(S.l+n)%(LAST+1);if(!S.stars[l])return l}return -1};
+function resume(){
+ let l=S.l,i=S.i,v='hear';
+ if(S.stars[l]&&i===LESSONS[l].letters.length-1){l=Math.max(0,nextOpen());i=0}
+ else try{const p=parse(localStorage.getItem(PLACE)||'');if(STEP[p.v]&&p.l===l&&p.i===i)v=p.v}catch(e){}
+ return{l,i,v}}
+function home(){
+ const to=resume(),now=to.l,n=Object.keys(S.stars).length,all=n>LAST;
+ $('cont').innerHTML=(all?'Practise again':Object.keys(S.seen).length?'Continue':'Start')+`<small>Lesson ${now+1}, letter <span lang="hi">${LESSONS[now].letters[to.i][0]}</span></small>`;
+ $('map').innerHTML=LESSONS.map((l,n)=>`<button class="peg${n===now?' now':''}" data-l="${n}" aria-label="Lesson ${n+1}, ${l.name}${S.stars[n]?', star earned':''}${n===now?', next':''}"><span class="cloth" lang="hi">${l.letters[0][0]}${S.stars[n]?STAR:''}</span>${n+1}. ${l.name}</button>`).join('')
+  +`<div class="peg end"><span class="cloth"><i>${n}/${LAST+1}</i></span>${n===1?'star':'stars'}</div><svg class="rope" aria-hidden="true"><path/></svg>`;
+ hang()}
+/* the line snakes: left to right, then back */
+function hang(){
+ const m=$('map'),w=m.clientWidth;if(!w)return;
+ const n=w<560?3:w<860?4:6,cw=w/n;m.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+ const p=[...m.querySelectorAll('.peg')];
+ p.forEach((e,k)=>{const r=Math.floor(k/n),c=k%n;e.style.gridRow=r+1;e.style.gridColumn=(r%2?n-1-c:c)+1});
+ let d='',x0=-w,y0=0;
+ p.forEach((e,k)=>{const x=e.offsetLeft+e.offsetWidth/2,y=e.offsetTop+20;
+  if(!k)d=`M${-w} ${y}L${x} ${y}`;
+  else if(k%n)d+=`Q${(x+x0)/2} ${y+12} ${x} ${y}`;
+  else{const s=Math.floor(k/n)%2?1:-1,e=x+s*cw*.36,o=x+s*cw*.55;d+=`L${e} ${y0}C${o} ${y0} ${o} ${y} ${e} ${y}L${x} ${y}`}
+  x0=x;y0=y});
+ d+=`L${Math.ceil(p.length/n)%2?2*w:-w} ${y0}`;
+ m.querySelector('.rope path').setAttribute('d',d)}
 
-const unit=e=>at(e).map(v=>v*1000/W);
-function penDown(e){last=null;
- if(G){if(G.play){stopDemo();say();drawPad()}guidedDown(unit(e))}else stroke(e)}
-function penMove(e){if(!last)return;if(G)guidedMove(unit(e));else stroke(e)}
-function penUp(){if(G)guidedUp();else check()}
-if(window.PointerEvent){
- cv.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}penDown(e)});
- cv.addEventListener('pointermove',e=>{if(e.isPrimary)penMove(e)});
- for(const t of['pointerup','pointercancel'])cv.addEventListener(t,penUp);
-}else{ /* Safari before 13 */
- cv.addEventListener('touchstart',e=>{e.preventDefault();if(e.touches.length===1)penDown(e.touches[0])},{passive:false});
- cv.addEventListener('touchmove',e=>{e.preventDefault();penMove(e.touches[0])},{passive:false});
- for(const t of['touchend','touchcancel'])cv.addEventListener(t,e=>{e.preventDefault();penUp()},{passive:false});
- let down=false;
- cv.addEventListener('mousedown',e=>{e.preventDefault();down=true;penDown(e)});
- addEventListener('mousemove',e=>{if(down)penMove(e)});addEventListener('mouseup',()=>{if(down){down=false;penUp()}});
-}
+/* the letters on the line, the three dots, Back and Next */
+function bars(){
+ const v=at.v,l=at.l,i=at.i,quiz=v==='quiz',N=L().length;
+ $('line').innerHTML=L().map((r,n)=>`<button lang="hi" data-i="${n}" class="${S.traced[r[0]]?'did':''}" aria-label="${r[0]}, ${r[1]}${S.traced[r[0]]?', traced':''}" ${!quiz&&n===i?'aria-current="true"':''}>${r[0]}</button>`).join('');
+ if(quiz)return;
+ const k=STEPS.indexOf(v);
+ $('dots').innerHTML=STEPS.map((s,n)=>`<i class="${n<=k?'on':''}"></i>`).join('')+`<br>${STEP[v]}, ${k+1} of 3`;
+ const skip=v==='trace'&&!S.traced[cur()[0]];
+ next(skip?'Skip':v==='words'?(i<N-1?`Next: <span lang="hi">${L()[i+1][0]}</span>`:'Play the quiz'):'Next',!skip)}
+function next(html,on){$('next').innerHTML=html;$('next').className=on?'btn go':'btn';$('next').style.visibility=html?'visible':'hidden'}
+$('next').onclick=()=>{
+ const{v,l,i}=at;if(v==='quiz')return quizNext();
+ go(v==='hear'?spotName(l,i,'trace'):v==='trace'?spotName(l,i,'words'):i<L().length-1?spotName(l,i+1,'hear'):`lesson-${l+1}-quiz`)};
+$('back').onclick=()=>{const{v,l,i}=at;
+ go(v==='quiz'?spotName(l,L().length-1,'words'):v==='words'?spotName(l,i,'trace'):v==='trace'?spotName(l,i,'hear'):i?spotName(l,i-1,'words'):'home')};
 
-function nav(){
- $('pick').innerHTML=LESSONS.map((l,n)=>`<button data-l="${n}" ${n===S.l?'aria-current="true"':''}>${n+1}. ${l.name}${S.stars[n]?' ★':''}</button>`).join('');
- const b=$('pick').children[S.l];$('pick').scrollLeft=b.offsetLeft-$('pick').offsetLeft-20;
- $('line').innerHTML=L().letters.map((r,n)=>`<button lang="hi" data-i="${n}" aria-label="${r[0]}, ${r[1]}" class="${S.seen[r[0]]?'seen':''}" ${!Q&&n===S.i?'aria-current="true"':''}>${r[0]}</button>`).join('');
- $('tip').textContent=L().tip;
- const s=Object.keys(S.stars).length;$('stars').textContent=(s?`You have ${s} of ${LESSONS.length} stars. `:'Finish a quiz to earn a star. ')+'Tap any letter to jump to it.';
- $('chart').innerHTML=LESSONS.map((l,a)=>`<section><h3>${l.name}${S.stars[a]?star:''}</h3><div>${l.letters.map((r,b)=>`<button lang="hi" data-l="${a}" data-i="${b}">${r[0]}<small>${r[1]}</small></button>`).join('')}</div></section>`).join('')}
-function show(sound){
- Q=null;$('quiz').hidden=true;$('learn').hidden=false;
- const r=cur();S.seen[r[0]]=1;save();nav();
- $('big').textContent=r[0];$('rom').textContent=r[1];$('hint').textContent=r[2];$('hearL').hidden=!hasL(S.l,S.i);list();
- cv.setAttribute('aria-label','Tracing pad for '+r[0]);
- if(refit)refit();
- $('prev').style.visibility=S.i||S.l?'visible':'hidden';
- $('next').textContent=S.i<L().letters.length-1?'Next letter':'Play the quiz';
- resetPad();if(sound)play(S.l,S.i,'l')}
-function go(l,i,sound){S.l=l;S.i=i;const h='#lesson-'+(l+1);if(location.hash!==h)history.replaceState(null,'',h);show(sound)}
+function hear(){const r=cur();
+ $('big').innerHTML=`<span class="big" lang="hi">${r[0]}</span><span class="rom">${r[1]}</span><span>${r[2]}</span>${SPK}`;
+ $('w1').innerHTML=`<span class="pic" aria-hidden="true">${r[6]}</span><span><b class="hw" lang="hi">${r[3]}</b>${r[4]}, ${r[5]}</span>${SPK}`;
+ $('tip').textContent=LESSONS[at.l].tip;play('l')}
+$('big').onclick=()=>play('l');
+$('w1').onclick=()=>play('w');
 
-/* quiz: each letter once, as a sound or as a picture word */
+let size='';
+function fit(){if(at.v!=='trace')return;const s=$('slate'),w=Math.floor(Math.min(s.clientWidth,s.clientHeight*1.25));if(w+''===size||w<50)return false;
+ size=w+'';cv.style.width=w+'px';cv.style.height=w/1.25+'px';resetPad();return true}
+function trace(){cv.setAttribute('aria-label','Tracing pad for '+cur()[0]);bars();if(!fit())resetPad()}
+function traced(){S.traced[cur()[0]]=1;save();bars();$('next').className+=' lit'}
+/* used by progress.js when the child changes, or news arrives from another device */
+const news=s=>{known(s);if(STEP[at.v]||at.v==='quiz'){S.l=at.l;S.i=at.v==='quiz'?L().length-1:at.i} /* stay on the screen in use */
+ if(at.v==='home')home();else if(STEP[at.v]||at.v==='quiz'){const lit=/lit/.test($('next').className),n=$('next');bars();if(lit)n.className+=' lit'}};
+window.App={go:(l,i)=>go(spotName(l,i,'hear')),set:news,refresh:news};
+function boot(){
+ $('clear').onclick=resetPad;
+ let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{fit();if(at.v==='home')hang()},120)});
+ if(document.fonts)document.fonts.load('600 80px Mukta','अ').then(f=>{gotMukta=!!f&&f.length>0}).catch(()=>{}).then(()=>{fontsDone=true;if(at.v==='trace'&&!dirty)resetPad();if(at.v==='home')hang()});
+ const recolour=()=>{if(at.v==='trace'&&!last)drawPad()};
+ new MutationObserver(recolour).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ const dark=matchMedia('(prefers-color-scheme:dark)');if(dark.addEventListener)dark.addEventListener('change',recolour);else dark.addListener(recolour);
+ go(location.hash.slice(1)||'home',true)}
+
+function words(){const r=cur(),ws=[[r[3],r[4],r[5],r[6],r[7]]].concat(r[8]),dot=ws.some(w=>w[4]===2);
+ $('wh').innerHTML=`Five words ${ws.some(w=>w[4])?'with':'that start with'} <span lang="hi">${r[0]}</span>${dot?' as a dot':''}`;
+ $('words').innerHTML=ws.map((w,n)=>`<button class="card" data-n="${n}"><span class="pic" aria-hidden="true">${w[3]}</span><span><b class="hw" lang="hi">${w[0]}</b>${w[1]}<br>${w[2]}</span>${SPK}</button>`).join('')}
+$('words').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ for(const x of $('words').children)x.classList.remove('on');b.classList.add('on','heard');
+ const n=+b.dataset.n;play('w'+(n?n+1:''))};
+
+/* quiz: each letter once, by its sound or by a picture word */
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function startQuiz(){const n=mix(L().letters.map((_,i)=>i));Q={order:n,at:0,right:0,opts:null,tried:false,ok:false};ask()}
+function startQuiz(){Q={order:mix(L().map((_,i)=>i)),at:0,right:0};bars();ask()}
 function ask(){
- const n=Q.order[Q.at],r=L().letters[n],bySound=(Q.at%2===0||r[7]===2)&&hasL(S.l,n);
- Q.sound=bySound;Q.tried=false;Q.ok=false;
- const twin={'श':'ष','ष':'श'}[r[0]];
- Q.opts=mix([n,...mix(L().letters.map((_,i)=>i).filter(i=>i!==n&&L().letters[i][0]!==twin&&(bySound||!r[3].includes(L().letters[i][0])))).slice(0,3)]);
- paint();if(bySound||hasW(S.l,n))play(S.l,n,bySound?'l':'w')}
-function paint(){
- const n=Q.order[Q.at],r=L().letters[n];
- $('learn').hidden=true;$('quiz').hidden=false;nav();
- $('qh').textContent=`Question ${Q.at+1} of ${Q.order.length}`;
- $('qpic').innerHTML=Q.sound?SPK.replace('<svg','<svg width="96" height="96"'):r[6];
- $('qpic').setAttribute('aria-label','Hear it again');
- $('qt').textContent=Q.sound?`Which letter says “${r[1]}”? Tap the speaker to hear it again.`:`${r[4]} means ${r[5]}. Which letter ${r[7]?'is inside':'starts'} the word?${hasW(S.l,n)?' Tap the picture to hear it.':''}`;
- $('opts').innerHTML=Q.opts.map(o=>`<button lang="hi" data-o="${o}">${L().letters[o][0]}</button>`).join('');
- $('opts').style.gridTemplateColumns=`repeat(${Q.opts.length},minmax(0,1fr))`;$('opts').hidden=false;
- $('msg').textContent='';$('qnext').hidden=true;$('qback').hidden=false}
-$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||Q.ok)return;const n=Q.order[Q.at],o=+b.dataset.o,r=L().letters;
- if(o===n){Q.ok=true;if(!Q.tried)Q.right++;S.tricky[r[n][0]]=Q.tried?Date.now():-Date.now();save();b.className='yes';$('msg').textContent=`Yes! ${r[n][0]} as in ${r[n][3]}, ${r[n][5]}.`;play(S.l,n,'w');
-  $('qnext').hidden=false;$('qnext').textContent=Q.at<Q.order.length-1?'Next question':'See how you did';$('qnext').focus({preventScroll:true})}
- else if(!b.classList.contains('no')){Q.tried=true;b.className='no';$('msg').textContent=`That one is ${r[o][0]}, “${r[o][1]}”. Try again.`;play(S.l,o,'l')}};
-$('qnext').onclick=()=>{
- if(Q.end)return Q.pass?(S.l<LESSONS.length-1?go(S.l+1,0,true):go(0,0,true)):startQuiz();
- if(++Q.at<Q.order.length)return ask();
- const t=Q.order.length;Q.end=true;Q.pass=Q.right>=t-1;
- if(Q.pass){S.stars[S.l]=1;save()}nav();
+ const n=Q.order[Q.at],r=L()[n];Q.sound=Q.at%2===0||r[7]===2;Q.tried=Q.ok=false;
+ $('qh').textContent=`Question ${Q.at+1} of ${L().length}`;
+ $('qpic').className='pic';$('qpic').innerHTML=Q.sound?SPK:r[6];$('qpic').setAttribute('aria-label','Hear it again');
+ $('qt').textContent=Q.sound?`Which letter says “${r[1]}”? Tap the speaker to hear it again.`:`${r[4]} means ${r[5]}. Which letter ${r[7]?'is inside':'starts'} the word? Tap the picture to hear it.`;
+ /* श and ष sound the same, so they are never offered together */
+ const twin={'श':'ष','ष':'श'}[r[0]],o=mix([n,...mix(L().map((_,i)=>i).filter(i=>i!==n&&L()[i][0]!==twin&&(Q.sound||!r[3].includes(L()[i][0])))).slice(0,3)]);
+ $('opts').innerHTML=o.map(i=>`<button lang="hi" data-o="${i}">${L()[i][0]}</button>`).join('');
+ $('opts').style.gridTemplateColumns=`repeat(${o.length},minmax(0,1fr))`;$('opts').hidden=false;
+ $('msg').textContent='';count();next('');sound(clip(at.l,n,Q.sound?'l':'w'))}
+function count(){$('dots').innerHTML=Q.order.map((_,n)=>`<i class="${n<Q.at||n===Q.at&&Q.ok?'on':''}"></i>`).join('')+'<br>Quiz'}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||Q.ok)return;const n=Q.order[Q.at],o=+b.dataset.o,r=L();
+ if(o===n){Q.ok=true;if(!Q.tried)Q.right++;S.tricky[r[n][0]]=Q.tried?Date.now():-Date.now();save();b.className='yes';$('msg').textContent=`Yes! ${r[n][0]} as in ${r[n][3]}, ${r[n][5]}.`;
+  sound(clip(at.l,n,'w'));count();next(Q.at<r.length-1?'Next':'Finish',true);$('next').focus({preventScroll:true})}
+ else if(b.className!=='no'){Q.tried=true;b.className='no';$('msg').textContent=`That one is ${r[o][0]}, “${r[o][1]}”. Try again.`;sound(clip(at.l,o,'l'))}};
+$('qpic').onclick=()=>{if(!Q.end)sound(clip(at.l,Q.order[Q.at],Q.sound?'l':'w'))};
+function quizNext(){
+ if(Q.end)return Q.pass?go('home'):startQuiz();
+ const N=L().length;if(++Q.at<N)return ask();
+ hush();Q.end=true;Q.pass=Q.right>=N-1;if(Q.pass){S.stars[at.l]=1;save()}
  $('qh').textContent=Q.pass?'You earned a star!':'Good try!';
- $('qpic').textContent=Q.pass?'⭐':'💪';$('qpic').setAttribute('aria-label','Result');
- $('qt').textContent=`You got ${Q.right} of ${t} right on the first try.`+(Q.pass?'':` Get ${t-1} to earn the star.`);
- $('opts').hidden=true;$('msg').textContent=Q.pass&&Object.keys(S.stars).length===LESSONS.length?'You know every letter. शाबाश!':'';
- $('qnext').hidden=false;$('qnext').textContent=Q.pass?(S.l<LESSONS.length-1?'Next lesson':'Back to lesson 1'):'Try again'};
-$('qpic').onclick=()=>{if(Q&&!Q.end){const n=Q.order[Q.at];if(Q.sound||hasW(S.l,n))play(S.l,n,Q.sound?'l':'w')}};
-$('qback').onclick=()=>show();
+ $('qpic').className='pic won';$('qpic').innerHTML=Q.pass?STAR:'💪';$('qpic').setAttribute('aria-label',Q.pass?'A star':'Good try');
+ $('qt').textContent=`You got ${Q.right} of ${N} right on the first try.`+(Q.pass?'':` Get ${N-1} to earn the star.`);
+ $('opts').hidden=true;$('msg').textContent=Q.pass?(Object.keys(S.stars).length>LAST?'You know every letter. ':'')+'शाबाश! (shaa-baash) Well done!':'';
+ next(Q.pass?'To the lessons':'Try again',true);$('qh').focus({preventScroll:true})}
 
-$('pick').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.l,0,true)};
-$('line').onclick=e=>{const b=e.target.closest('button');if(b)go(S.l,+b.dataset.i,true)};
-$('chart').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.l,+b.dataset.i,true);scrollTo(0,0)}};
-$('big').onclick=$('hearL').onclick=()=>play(S.l,S.i,'l');
-$('words').onclick=e=>{const b=e.target.closest('button');if(b)sayWord(+b.dataset.n)};
-$('clear').onclick=resetPad;
-$('next').onclick=()=>S.i<L().letters.length-1?go(S.l,S.i+1,true):startQuiz();
-$('prev').onclick=()=>S.i?go(S.l,S.i-1,true):go(S.l-1,LESSONS[S.l-1].letters.length-1,true);
-addEventListener('hashchange',()=>{const m=/^#lesson-(\d+)$/.exec(location.hash),n=m&&m[1]-1;if(m&&LESSONS[n]&&n!==S.l)go(n,0)});
+function letters(){$('chart').innerHTML=LESSONS.map((l,a)=>`<section><h2>${a+1}. ${l.name}${S.stars[a]?STAR:''}</h2>${l.letters.map((r,b)=>`<button lang="hi" data-to="${spotName(a,b,'hear')}">${r[0]}<small>${r[1]}</small></button>`).join('')}</section>`).join('')}
 
-/* used by progress.js when the child changes or news arrives from another device */
-window.App={go:(l,i)=>go(l,i),set(s){S={...none,...s};if(!LESSONS[S.l]||!cur())S.l=S.i=0;go(S.l,S.i)},refresh(s){S={...S,seen:s.seen,traced:s.traced,stars:s.stars,tricky:s.tricky};nav()}};
-function start(d){
- const m=/^#lesson-(\d+)$/.exec(location.hash);
- if(m&&LESSONS[m[1]-1]&&m[1]-1!==S.l){S.l=m[1]-1;S.i=0}
- if(!LESSONS[S.l]||!cur())S.l=S.i=0;
- if(d&&d.Q&&!d.Q.end&&d.l===S.l){Q=d.Q;Q.ok=false;paint()}else show();
- let w=0;const fit=()=>{if(!cv.clientWidth||cv.clientWidth===w)return;w=cv.clientWidth;if(!shapes)cv.style.height=w/1.25+'px';resetPad()};
- if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else{addEventListener('resize',fit);refit=fit}fit();
- if(document.fonts)document.fonts.load('600 80px Mukta','अ').then(f=>{gotMukta=!!f&&f.length>0}).catch(()=>{}).then(()=>{fontsDone=true;if(!dirty)resetPad()});
- const recolour=()=>{if(!last)drawPad()};
- const mo=new MutationObserver(recolour);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
- const dark=matchMedia('(prefers-color-scheme:dark)');if(dark.addEventListener)dark.addEventListener('change',recolour);else dark.addListener(recolour)}
-start();
-})();
+$('chart').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.to)};
+$('map').onclick=e=>{const b=e.target.closest('button');if(b)go('lesson-'+(+b.dataset.l+1))};
+$('line').onclick=e=>{const b=e.target.closest('button');if(b)go(spotName(at.l,+b.dataset.i,'hear'))};
+$('cont').onclick=()=>{const t=resume();go(spotName(t.l,t.i,t.v))};
+$('home').onclick=()=>go('home');
+for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>go(b.dataset.go);
 </script>
+<script src="trace.js"></script>
+<script>boot()</script>
 </body>
 </html>

@@ -328,7 +328,7 @@ function report() {
       sum('Quiz stars', `${Object.keys(k.stars).length} of ${LESSONS.length}`), sum('Last practised', when(k.last))),
     el('h3', {}, 'Practise again'),
     again.length ? [el('p', {}, `Missed in a quiz and not yet right on the first try. Tap one to open it for ${k.name}.`),
-      el('div', {className: 'row again'}, again.map(({r, a, b}) => el('button', {type: 'button', onclick: () => { useChild(tab); dlg.close(); page().go(a, b); scrollTo(0, 0) }}, el('span', {lang: 'hi'}, r[0]), r[1])))]
+      el('div', {className: 'row again'}, again.map(({r, a, b}) => el('button', {type: 'button', onclick: () => { useChild(tab); dlg.close(); page().go(a, b) }}, el('span', {lang: 'hi'}, r[0]), r[1])))]
       : el('p', {}, Object.keys(k.tricky).length ? 'Nothing to go over. Every quiz letter so far was right in the end.' : 'Letters missed in a quiz will show up here.'),
     el('h3', {}, 'Lesson by lesson'),
     el('div', {className: 'key'}, el('span', {}, el('i', {className: 'lt'}), 'Not opened'), el('span', {}, el('i', {className: 'lt o'}), 'Opened'), el('span', {}, el('i', {className: 'lt t'}, '✓'), 'Traced')),
@@ -353,7 +353,7 @@ function report() {
 const nameBox = v => el('label', {}, 'Name or nickname', el('input', {id: 'kname', maxLength: 20, value: v, required: true, autocomplete: 'off'}));
 const nameOf = f => { const n = f.querySelector('#kname').value.trim(); if (!n) err.textContent = 'Type a name or nickname.'; return n };
 function addChild() {
-  const own = read(OWN), some = own && Object.keys(own.seen || {}).length > 1, first = !Object.keys(D.kids).length;
+  const own = read(OWN), some = own && Object.keys(own.seen || {}).length > 0, first = !Object.keys(D.kids).length;
   screen('add', first ? 'Add your first child' : 'Add a child', el('p', {}, 'A nickname is enough. Only you will see it, and your child on the devices you sign in to.'),
     form(f => doing(async () => {
       const name = nameOf(f); if (!name) return;
@@ -401,11 +401,12 @@ async function wipe() {
   forget(); screen('done', 'Everything is deleted', el('p', {}, 'Your account and your children’s progress are gone from this site.'));
 }
 
-/* ---------- the row under the title: which child is learning ---------- */
+/* ---------- on the first screen, which child is learning; in the parents' area, the button to this view ---------- */
 function who() {
   const box = document.getElementById('who'), ids = Object.keys(D.kids).sort();
-  fill(box, ...(ids.length ? [el('b', {}, 'Who is learning?'), ...ids.map(id => el('button', {type: 'button', className: 'kid', 'aria-pressed': id === D.active, onclick: () => useChild(id)}, D.kids[id].name))] : []),
-    btn('For parents', open, 'par'));
+  fill(box, ...(ids.length ? [el('b', {}, 'Who is learning?')].concat(ids.map(id => el('button', {type: 'button', className: 'kid', 'aria-pressed': id === D.active, onclick: () => useChild(id)}, D.kids[id].name))) : []));
+  const b = document.getElementById('popen');
+  b.hidden = false; b.onclick = open; b.textContent = D.uid ? 'See progress' : 'Sign in to keep progress';
 }
 who();
 if (D.uid) addEventListener('load', () => firebase().then(syncAll).catch(e => console.warn(e)));
