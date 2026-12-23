@@ -310,7 +310,8 @@ function sure(title, text, yes, job, cls = 'btn go') {
   screen('sure', title, el('p', {}, text), el('div', {className: 'row'}, btn(yes, () => doing(job), cls), btn('Cancel', route, 'btn soft')));
 }
 
-const total = LESSONS.reduce((n, l) => n + l.letters.length, 0);
+/* the sign lesson joins signs to a letter, so it is left out of the letter counts */
+const LETTERS = LESSONS.filter(l => !l.signs), total = LETTERS.reduce((n, l) => n + l.letters.length, 0);
 function when(t) {
   if (!t) return 'Not yet';
   const day = d => new Date(d).setHours(0, 0, 0, 0), n = Math.round((day(Date.now()) - day(t)) / 864e5);
@@ -319,13 +320,13 @@ function when(t) {
 function report() {
   const ids = Object.keys(D.kids).sort();
   if (!D.kids[tab]) tab = D.kids[D.active] ? D.active : ids[0];
-  const k = D.kids[tab], count = m => LESSONS.reduce((n, l) => n + l.letters.filter(r => m[r[0]]).length, 0);
+  const k = D.kids[tab], count = m => LETTERS.reduce((n, l) => n + l.letters.filter(r => m[r[0]]).length, 0);
   const again = [].concat(...LESSONS.map((l, a) => l.letters.map((r, b) => ({r, a, b})))).filter(x => k.tricky[x.r[0]] > 0).sort((x, y) => k.tricky[y.r[0]] - k.tricky[x.r[0]]);
   const sum = (t, v) => el('div', {}, el('dt', {}, t), el('dd', {}, v));
   screen('report', `${k.name}’s progress`,
     ids.length > 1 && el('div', {className: 'row tabs'}, ids.map(id => el('button', {type: 'button', 'aria-pressed': id === tab, onclick: () => { tab = id; report() }}, D.kids[id].name))),
     el('dl', {className: 'sums'}, sum('Letters opened', `${count(k.seen)} of ${total}`), sum('Letters traced', `${count(k.traced)} of ${total}`),
-      sum('Quiz stars', `${Object.keys(k.stars).length} of ${LESSONS.length}`), sum('Last practised', when(k.last))),
+      sum('Vowel signs learned', `${SIGNS.filter(x => k.seen[x.s] || k.seen['क' + x.s]).length} of ${SIGNS.length}`), sum('Quiz stars', `${Object.keys(k.stars).length} of ${LESSONS.length}`), sum('Last practised', when(k.last))),
     el('h3', {}, 'Practise again'),
     again.length ? [el('p', {}, `Missed in a quiz and not yet right on the first try. Tap one to open it for ${k.name}.`),
       el('div', {className: 'row again'}, again.map(({r, a, b}) => el('button', {type: 'button', onclick: () => { useChild(tab); dlg.close(); page().go(a, b) }}, el('span', {lang: 'hi'}, r[0]), r[1])))]

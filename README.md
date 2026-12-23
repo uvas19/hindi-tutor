@@ -23,7 +23,7 @@ Your site is then at `https://YOUR-PROJECT-ID.web.app`. Open it, choose **For pa
 
 Don't run `firebase init`: this folder is already set up, and init can overwrite the page.
 
-**If the site is already online**, only three files are new in this version: `index.html`, `progress.js` and `trace.js`, all in `public`. Copy those three into the `public` folder you deployed from, so your own changes to `privacy.html` and `firebase.json` stay, then run:
+**If the site is already online**, copy everything in the new `public` folder over the `public` folder you deployed from, except `privacy.html`, so your contact address stays. `firebase.json` and `firestore.rules` have not changed. Children keep their progress and stars. Then run:
 
 ```
 firebase deploy --only hosting --project YOUR-PROJECT-ID

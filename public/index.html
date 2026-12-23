@@ -20,9 +20,9 @@
 @font-face { font-family: 'Mukta'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/mukta-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
 @font-face { font-family: 'Mukta'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/mukta-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* Runs on iPads back to iOS 12: no gap in flex rows, fluid-size function, aspect-ratio or the newest colour functions */
-:root{color-scheme:light dark;--sun:#ffc526;--ink:#43102f;--card:#fff;--pink:#d81e63;--onpink:#fff;--teal:#00707a;--onteal:#fff;--guide:#f3dbe5;--good:#1f8a3b;--star:#d81e63}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sun:#3a1030;--ink:#ffeccb;--card:#571b47;--pink:#ff6d9f;--onpink:#350a28;--teal:#5fd6d6;--onteal:#06282c;--guide:#7b3a68;--good:#74dc8a;--star:#ffc526}}
-:root[data-theme=dark]{--sun:#3a1030;--ink:#ffeccb;--card:#571b47;--pink:#ff6d9f;--onpink:#350a28;--teal:#5fd6d6;--onteal:#06282c;--guide:#7b3a68;--good:#74dc8a;--star:#ffc526}
+:root{color-scheme:light dark;--sun:#ffc526;--ink:#43102f;--card:#fff;--pink:#d81e63;--onpink:#fff;--teal:#00707a;--onteal:#fff;--guide:#f3dbe5;--good:#1f8a3b;--star:#d81e63;--soon:#a98a9b;--s0:#d1350f;--s1:#1668dc;--s2:#0b7f86;--s3:#8a3ffc;--s4:#c81fa0;--s5:#8d5a00;--s6:#2f8500;--s7:#6f7600;--s8:#b75c00;--s9:#c2185b;--s10:#4d6f8f;--s11:#6d5bb5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sun:#3a1030;--ink:#ffeccb;--card:#571b47;--pink:#ff6d9f;--onpink:#350a28;--teal:#5fd6d6;--onteal:#06282c;--guide:#7b3a68;--good:#74dc8a;--star:#ffc526;--soon:#a5819a;--s0:#ff9a7a;--s1:#8fbcff;--s2:#5fe0dc;--s3:#cdb0ff;--s4:#ff9be8;--s5:#e0b070;--s6:#8fe36b;--s7:#d9dd5a;--s8:#ffb347;--s9:#ff8fb3;--s10:#a9cbe6;--s11:#bdb3ff}}
+:root[data-theme=dark]{--sun:#3a1030;--ink:#ffeccb;--card:#571b47;--pink:#ff6d9f;--onpink:#350a28;--teal:#5fd6d6;--onteal:#06282c;--guide:#7b3a68;--good:#74dc8a;--star:#ffc526;--soon:#a5819a;--s0:#ff9a7a;--s1:#8fbcff;--s2:#5fe0dc;--s3:#cdb0ff;--s4:#ff9be8;--s5:#e0b070;--s6:#8fe36b;--s7:#d9dd5a;--s8:#ffb347;--s9:#ff8fb3;--s10:#a9cbe6;--s11:#bdb3ff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -63,8 +63,7 @@ main{flex:1 1 0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 max(4
 .peg svg.st{position:absolute;right:-14px;bottom:-10px;width:38px;height:38px;z-index:1}
 .st path{fill:var(--star);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
 #v-home{min-height:100%;display:flex;flex-direction:column}#v-home>*{flex:none}#v-home>#map{flex:1 0 auto;align-content:space-around}
-.end .cloth i{font-style:normal;font-size:.72em}
-.end .cloth{background:var(--ink);color:var(--sun);font-family:inherit;font-weight:700}
+#go{flex-wrap:wrap;margin-bottom:8px}#go #cont{margin:0 20px 0 0}#count{font-weight:700;font-size:19px;margin:6px 0}#count .st{width:30px;height:30px;vertical-align:-7px;margin-right:6px}
 .foot{flex-wrap:wrap;padding:12px 0 20px;font-size:15px}
 .foot p{flex:1 1 240px;margin:8px 0}.foot .btn{margin-right:16px}
 
@@ -127,6 +126,41 @@ canvas{display:block;touch-action:none;cursor:crosshair;-webkit-user-select:none
 @media(max-width:860px){.five{grid-template-columns:repeat(6,minmax(0,1fr));max-height:640px}.five .card{grid-column:span 2}.five .card:nth-child(4){grid-column:2/span 2}}
 @media(max-width:600px){.five{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;max-height:none}.five .card,.five .card:nth-child(4){grid-column:auto;padding:6px}.five .card:first-child{grid-column:1/-1;flex-direction:row}.five .card:first-child .pic{margin-right:18px}.five .card:first-child .spk{margin:0 0 0 18px}.five .pic{font-size:46px}.five .hw{font-size:26px;line-height:1.25}.five .spk{width:28px;height:28px;margin-top:3px}.five .card{line-height:1.2}}
 
+/* Hindi words drawn piece by piece, each vowel sign in its own color */
+.ink{display:inline-block;height:1.29em;vertical-align:-.34em;overflow:visible;fill:currentColor}
+.ink .soon{fill:var(--soon)}.ink .ring{opacity:.35}
+.ink .s0{fill:var(--s0)}.ink .s1{fill:var(--s1)}.ink .s2{fill:var(--s2)}.ink .s3{fill:var(--s3)}.ink .s4{fill:var(--s4)}.ink .s5{fill:var(--s5)}.ink .s6{fill:var(--s6)}.ink .s7{fill:var(--s7)}.ink .s8{fill:var(--s8)}.ink .s9{fill:var(--s9)}.ink .s10{fill:var(--s10)}.ink .s11{fill:var(--s11)}
+.hw .ink{display:block;margin:0 auto}#w1 .hw .ink{margin:0}.two .card#w1{line-height:1.3}
+#v-words,#v-read{height:auto;min-height:100%}
+.parts{position:-webkit-sticky;position:sticky;bottom:0;flex:none;background:var(--card);border-radius:18px;box-shadow:0 0 0 8px var(--sun);text-align:center;margin-top:12px;padding:8px 10px;min-height:92px;display:flex;flex-direction:column;justify-content:center;line-height:1.3;font-size:16px}
+.parts b{display:block;font-size:34px;line-height:1;margin-bottom:4px;font-weight:500}.parts b .ink{margin:0 5px}
+p .ink,h2 .ink{font-size:1.25em}
+
+/* a vowel's sign: क + ि = कि */
+.join{flex:1 0 auto;display:flex;align-items:center;justify-content:center;max-height:330px;font-size:34px;font-weight:700}
+.join>*{flex:none}.join .card{flex:0 1 230px;height:100%;min-height:150px;padding:10px 4px;font-size:17px;margin:0 8px}
+.join .ink{font-size:max(58px,min(9vw,112px));display:block}
+.join .bare{box-shadow:inset 0 0 0 3px var(--guide)}
+.lit{box-shadow:0 0 0 4px var(--pink)}
+.about{flex:none;text-align:center;font-size:19px;max-width:34em;margin:14px auto 12px}
+#sword{flex:none;flex-direction:row;width:auto;margin:0 auto;padding:10px 24px;text-align:left}
+#sword .pic{font-size:52px;margin-right:16px}#sword .hw{font-size:34px}#sword .hw .ink{margin:0}#sword .spk{margin:0 0 0 18px;width:36px;height:36px}
+@media(max-width:600px){.parts{min-height:0}.join{font-size:24px}.join .card{margin:0 4px}.about{font-size:17px}}
+
+/* the sign lesson: tap a sign and it joins क */
+.tag{position:relative;margin-top:12px;height:44px;padding:0 20px;background:var(--pink);color:var(--onpink);border-radius:3px 3px 12px 12px;font-weight:700;font-size:19px;line-height:46px}
+.tag::before,.tag::after{content:"";position:absolute;top:-12px;width:8px;height:20px;border-radius:3px;background:var(--teal)}.tag::before{left:14px}.tag::after{right:14px}
+.mix{flex:1 0 auto;display:grid;grid-template-columns:2fr 3fr;grid-gap:16px;max-height:560px}
+#bsee{min-height:210px}#bsee .ink{font-size:max(90px,min(24vh,190px));display:block}#bsee.pop .ink{animation:pop .4s}
+#signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:10px}
+#signs button{position:relative;background:var(--card);border-radius:14px;min-height:62px;font-size:max(34px,min(4.6vw,60px));line-height:1}
+#signs button[aria-pressed=true]{box-shadow:0 0 0 4px var(--pink)}
+#signs .did::after{content:"";position:absolute;right:7px;bottom:7px;width:9px;height:9px;border-radius:50%;background:var(--good)}
+.view>#bnote{flex:none;height:48px;margin-top:8px;text-align:center;line-height:1.35;display:flex;align-items:center;justify-content:center}
+@media(max-width:600px){.mix{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;grid-gap:10px;max-height:none}#bsee{min-height:150px;padding:4px;line-height:1.25}#bsee .rom{font-size:28px}#bsee .spk{width:32px;height:32px;margin-top:3px}#bsee .ink{font-size:max(60px,min(11vh,130px))}#signs button{min-height:54px;font-size:28px}}
+.hid .pic{opacity:.5}
+#quiz{width:100%}#opts .ink path{fill:currentColor}
+
 #quiz{height:auto;min-height:100%;align-items:center;text-align:center;justify-content:center}
 #qpic{font-size:max(96px,min(20vh,160px));line-height:1.1;min-height:100px}
 #qpic svg{width:max(96px,min(18vh,150px));height:max(96px,min(18vh,150px));display:block;margin:auto}
@@ -148,7 +182,7 @@ canvas{display:block;touch-action:none;cursor:crosshair;-webkit-user-select:none
 .chart small{display:block;font:500 14px/1.2 "Baloo 2",sans-serif}
 .notes{display:grid;grid-gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .panel{background:var(--card);border-radius:22px;padding:18px 22px;margin-top:14px}.panel h2{margin-top:0}.panel .btn{margin-top:10px}
-@media(max-height:520px) and (min-width:600px){.view{padding-top:4px}.view>h2{display:none}.view>#tmsg{display:block;height:26px;line-height:26px;font-size:18px;margin-bottom:4px}.bar{margin:5px 0 2px}.tools{padding:0}#slate{min-height:110px}.view .five{grid-template-columns:repeat(5,minmax(0,1fr))}.view .five .card,.view .five .card:nth-child(4){grid-column:auto;padding:4px}#quiz #qh{display:block;font-size:20px;margin-bottom:4px}#quiz #qpic,#quiz #qpic svg{font-size:58px;height:64px;width:auto;min-height:0}#quiz #qt{font-size:16px;margin:4px 0 8px}#opts button{height:74px;font-size:38px}#quiz #msg{min-height:1.4em;margin-top:6px;font-size:17px}.two{min-height:200px}.big{font-size:100px}.spk{display:none}.two .pic{font-size:52px}#top{padding-top:4px}#bot{padding-bottom:6px}}
+@media(max-height:520px) and (min-width:600px){.view{padding-top:4px}.view>h2{display:none}.view>#tmsg{display:block;height:26px;line-height:26px;font-size:18px;margin-bottom:4px}.bar{margin:5px 0 2px}.tools{padding:0}#slate{min-height:110px}.view .five{grid-template-columns:repeat(5,minmax(0,1fr))}.view .five .card,.view .five .card:nth-child(4){grid-column:auto;padding:4px}#quiz #qh{display:block;font-size:20px;margin-bottom:4px}#quiz #qpic,#quiz #qpic svg{font-size:58px;height:64px;width:auto;min-height:0}#quiz #qt{font-size:16px;margin:4px 0 8px}#opts button{height:74px;font-size:38px}#quiz #msg{min-height:1.4em;margin-top:6px;font-size:17px}.parts{min-height:44px;padding:2px 10px;font-size:14px;flex-direction:row;align-items:center}.parts b{font-size:24px;margin:0 14px 0 0}.join{max-height:none}.join .card{min-height:96px;padding:4px}.join .rom{font-size:22px}.join .ink{font-size:48px}.about{margin:6px auto;font-size:16px}#sword{padding:2px 20px}#sword .pic{font-size:34px}#sword .hw{font-size:24px}.mix{grid-gap:10px}#bsee{min-height:120px}#bsee .ink{font-size:64px}#signs{grid-template-columns:repeat(6,minmax(0,1fr));grid-gap:6px}#signs button{min-height:50px;font-size:26px}.view>#bnote{height:24px;margin-top:4px;font-size:15px}.two{min-height:200px}.big{font-size:100px}.spk{display:none}.two .pic{font-size:52px}#top{padding-top:4px}#bot{padding-bottom:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 #pdlg button,#who button{min-height:48px}
 #pdlg h2{font-size:max(26px,min(3.6vw,36px))}#pdlg h3{font-size:21px;line-height:1.08}#pdlg p{margin:.4em 0;max-width:66ch}#pdlg .fine{font-size:15px}
@@ -203,7 +237,7 @@ d.appendChild(document.createElement('i'));d.appendChild(document.createElement(
 <section id="v-home" class="in">
 <div class="row hero"><h1 tabindex="-1">Learn the Hindi letters</h1><button class="btn small" data-go="parents">For parents</button></div>
 <div class="row" id="who"></div>
-<button class="btn go" id="cont"></button>
+<div class="row" id="go"><button class="btn go" id="cont"></button><p id="count"></p></div>
 <div id="map"></div>
 <div class="row foot"><button class="btn" data-go="letters">All letters</button><p>Voices: University of Texas at Austin, CC BY 4.0. See the <a href="#parents">credits</a>.</p></div>
 </section>
@@ -224,6 +258,26 @@ d.appendChild(document.createElement('i'));d.appendChild(document.createElement(
 <section id="v-words" class="view" hidden>
 <h2 tabindex="-1" id="wh"></h2>
 <div class="five" id="words"></div>
+<div class="parts" id="wparts" aria-live="polite"></div>
+</section>
+
+<section id="v-sign" class="view" hidden>
+<h2 tabindex="-1" id="sh"></h2>
+<div class="join" id="join"></div>
+<p class="about" id="sabout"></p>
+<button class="card" id="sword"></button>
+</section>
+
+<section id="v-build" class="view" hidden>
+<h2 tabindex="-1" id="bh"></h2>
+<div class="mix"><button class="card" id="bsee"></button><div id="signs"></div></div>
+<p id="bnote" aria-live="polite"></p>
+</section>
+
+<section id="v-read" class="view" hidden>
+<h2 tabindex="-1">Read each word, then tap it to check</h2>
+<div class="five" id="rwords"></div>
+<div class="parts" id="rparts" aria-live="polite"></div>
 </section>
 
 <section id="v-quiz" class="view" hidden>
@@ -247,10 +301,10 @@ d.appendChild(document.createElement('i'));d.appendChild(document.createElement(
 <div><h2>Take it slowly</h2><p>One lesson has four to six letters. That is plenty for a sitting of about ten minutes. Go over the last lesson before starting a new one.</p></div>
 <div><h2>Say it aloud together</h2><p>Every plain consonant carries a small “a” sound, so क is “ka”, not “kay”. Repeat each letter after the speaker, then say the example words.</p></div>
 <div><h2>Write it on paper too</h2><p>The usual habit is to write the body of a letter first, from left to right, and draw the top line last. The tracing pad shows the strokes in order and checks each one.</p></div>
-<div><h2>What comes next</h2><p>After the letters come matras, the small signs that add a vowel to a consonant: क with आ becomes का.</p></div>
+<div><h2>Vowel signs</h2><p>Inside a word, a vowel after a consonant shrinks to a small sign, called a matra: क with आ becomes का. Each sign has its own color in the words here. A pale sign is one your child has not met yet. The last lesson practises them all.</p></div>
 </div>
 <h2>Credits</h2>
-<p>The voices are real people, most of them from the University of Texas at Austin: letters from <a href="https://hindi.la.utexas.edu/resources/pronouncing-the-hindi-alphabet/">Pronouncing the Hindi Alphabet</a> by Mansi Bajaj, words from <a href="https://hindi.la.utexas.edu/resources/glossaries-alive/">Glossaries Alive</a> and <a href="https://hindi.la.utexas.edu/resources/spoken-thesaurus/">A Spoken Thesaurus</a> by Rupert Snell and Neha Ladha. All are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and were cut into single letters and words here. The stroke order follows the handwriting videos in <a href="https://hindi.la.utexas.edu/resources/the-hindi-script/">The Hindi Script</a>. Seven letters and 55 words were recorded for this page. English sound hints are only close matches. Stars are kept on this device, or in the parent account if you sign in. <a href="privacy.html">What this site stores</a>.</p>
+<p>The voices are real people, most of them from the University of Texas at Austin: letters from <a href="https://hindi.la.utexas.edu/resources/pronouncing-the-hindi-alphabet/">Pronouncing the Hindi Alphabet</a> by Mansi Bajaj, words from <a href="https://hindi.la.utexas.edu/resources/glossaries-alive/">Glossaries Alive</a> and <a href="https://hindi.la.utexas.edu/resources/spoken-thesaurus/">A Spoken Thesaurus</a> by Rupert Snell and Neha Ladha. All are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and were cut into single letters and words here. The stroke order follows the handwriting videos in <a href="https://hindi.la.utexas.edu/resources/the-hindi-script/">The Hindi Script</a>. Seven letters, 55 words and the 13 sounds of क with its signs were recorded for this page. English sound hints are only close matches. Stars are kept on this device, or in the parent account if you sign in. <a href="privacy.html">What this site stores</a>.</p>
 </section>
 </main>
 
@@ -258,13 +312,19 @@ d.appendChild(document.createElement('i'));d.appendChild(document.createElement(
 </div>
 
 <script src="letters.js"></script>
+<script src="signs.js"></script>
+<script src="glyphs.js"></script>
 <script src="strokes.js"></script>
 <script src="clips.js"></script>
 <script src="progress.js"></script>
 <script src="words.js" defer></script>
 <script>
 const $=i=>document.getElementById(i),KEY='hindi-letters-v1',PLACE='hindi-step-v1',LAST=LESSONS.length-1;
-const STEPS=['hear','trace','words'],STEP={hear:'Hear',trace:'Trace',words:'Words'};
+/* a vowel has a fourth screen for its sign; the sign lesson has its own two, then a quiz */
+const STEP={hear:'Hear',trace:'Trace',words:'Words',sign:'Sign',build:'Join',read:'Read'};
+const signAt=r=>SIGNS.findIndex(x=>x.v===r[0]);
+const steps=(l,i)=>LESSONS[l].signs?['build','read']:['hear','trace','words'].concat(l<3?'sign':[]);
+const lastStep=(l,i)=>steps(l,i).slice(-1)[0];
 /* what is remembered: lesson l and letter i to continue from, letters opened, traced and missed, stars.
    progress.js keeps the same record for each child when a parent is signed in. */
 const none={l:0,i:0,seen:{},traced:{},stars:{},tricky:{}};
@@ -299,21 +359,37 @@ let waiting='';
 function speak(n){waiting='';if(CLIPS[n])sound(n);else{hush();waiting=n}}
 window.wordsReady=()=>{const n=waiting;waiting='';if(CLIPS[n])sound(n)};
 
+/* A Hindi word as shapes from glyphs.js. A sign the child has not met yet is pale. */
+const HOME={};LESSONS.slice(0,3).forEach((l,a)=>l.letters.forEach((r,b)=>{const k=signAt(r);if(k>=0)HOME[k]=[a,b]}));
+const met=k=>{const[l,i]=HOME[k];return!!(S.seen[SIGNS[k].s]||S.stars[l]||at.l>l||at.l===l&&at.i>i)};
+function ink(w){const d=DRAWN[w];if(!d)return w;let o='';
+ for(let n=1;n<d.length;n+=4){const k=d[n+3];o+=`<path${k===-1?'':` class="${k===-2?'ring':met(k)?'s'+k:'soon'}"`} transform="matrix(1 0 0 -1 ${d[n+1]} ${-d[n+2]})" d="${GLYPHS[d[n]]}"/>`}
+ return`<svg class="ink" role="img" aria-label="${w}" viewBox="0 -950 ${d[0]} 1290" style="width:${d[0]/1000}em">${o}</svg>`}
+/* a word in its written parts, कि + ता + ब, and what its signs are */
+const partsOf=w=>w.match(/(?:[क-ह]़?्)*(?:[क-ह]़?|[अ-औ])[ा-ौॉ]?[ंँः]?|./g).filter(p=>p!==' ');
+const signsIn=w=>{const d=DRAWN[w],o=[];for(let n=4;n<d.length;n+=4)if(d[n]>=0&&o.indexOf(d[n])<0)o.push(d[n]);return o};
+function showParts(id,w){const a=signsIn(w).filter(k=>partsOf(w).some(p=>p.length>1&&/^[क-ह]/.test(p)&&signsIn(p).indexOf(k)>=0)),old=a.filter(met),soon=a.filter(k=>!met(k)),hi=k=>ink(SIGNS[k].s);
+ $(id).innerHTML=`<b>${partsOf(w).map(ink).join(' + ')}</b><p>${old.length?old.map(k=>`${hi(k)} is <span lang="hi">${SIGNS[k].v}</span>`).join(', ')+'. ':''}${soon.length?`You’ll learn ${soon.map(hi).join(' and ')} soon.`:''}${a.length?'':'No vowel signs in this one.'}</p>`}
+/* sounds of क with each sign: n is 0 for plain क, then 1 to 12 in the order of SIGNS */
+const kaClip=n=>KA_SOUNDS?'ka-'+n:n?'':'4-1-l';
+const sayKa=n=>{const c=kaClip(n);if(c)speak(c)};
+const FOUND={};LESSONS.forEach((l,a)=>{if(!l.signs)l.letters.forEach((r,b)=>[[r[3],r[4],r[5],r[6]]].concat(r[8]).forEach((w,n)=>{FOUND[w[0]]={w,c:clip(a,b,'w'+(n?n+1:''))}}))});
+
 /* each screen has a name after the # so the browser's own Back works: home, lesson-1-letter-2-trace, lesson-1-quiz ... */
-const spotName=(l,i,v)=>`lesson-${l+1}-letter-${i+1}-${v}`;
+const spotName=(l,i,v)=>LESSONS[l].signs?`lesson-${l+1}-${v==='read'?v:'build'}`:`lesson-${l+1}-letter-${i+1}-${v}`;
 const nameOf=a=>STEP[a.v]?spotName(a.l,a.i,a.v):a.v==='quiz'?`lesson-${a.l+1}-quiz`:a.v;
-function parse(h){const m=/^lesson-(\d+)(?:-(quiz)|-letter-(\d+)-(hear|trace|words))?$/.exec(h),l=m?m[1]-1:0,i=m&&m[3]?m[3]-1:0;
- if(m&&LESSONS[l]&&LESSONS[l].letters[i])return{v:m[2]||m[4]||'hear',l,i};
+function parse(h){const m=/^lesson-(\d+)(?:-(quiz|build|read)|-letter-(\d+)-(hear|trace|words|sign))?$/.exec(h),l=m?m[1]-1:0,i=m&&m[3]?m[3]-1:0;
+ if(m&&LESSONS[l]&&LESSONS[l].letters[i]){const v=m[2]||m[4];return{v:v==='quiz'||steps(l,i).indexOf(v)>=0?v:steps(l,i)[0],l,i:LESSONS[l].signs?0:i}}
  return{v:h==='letters'||h==='parents'?h:'home',l:0,i:0}}
 function go(name,quiet){
  at=parse(name);const v=at.v,step=!!STEP[v];
  waiting='';hush();stopDemo();
  for(const s of $('main').children)s.hidden=s.id!=='v-'+v;
  $('top').hidden=$('bot').hidden=!step&&v!=='quiz';
- if(step||v==='quiz'){S.l=at.l;S.i=step?at.i:L().length-1;S.seen[L()[S.i][0]]=1;save();try{localStorage.setItem(PLACE,nameOf(step?at:{v:'words',l:S.l,i:S.i}))}catch(e){}}
+ if(step||v==='quiz'){S.l=at.l;S.i=step?at.i:L().length-1;if(!LESSONS[at.l].signs)S.seen[L()[S.i][0]]=1;save();try{localStorage.setItem(PLACE,nameOf(step?at:{v:lastStep(S.l,S.i),l:S.l,i:S.i}))}catch(e){}}
  if(location.hash.slice(1)!==nameOf(at)&&!(quiet&&v==='home'))location.hash=nameOf(at);
  $('main').scrollTop=0;
- ({home,hear,trace,words,quiz:startQuiz,letters,parents(){}})[v]();
+ ({home,hear,trace,words,sign,build,read,quiz:startQuiz,letters,parents(){}})[v]();
  if(step)bars();
  const h=$('v-'+v).querySelector('h1,h2');if(h&&!quiet)h.focus({preventScroll:true})}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1)||'home';if(nameOf(parse(h))!==nameOf(at))go(h)});
@@ -321,15 +397,16 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1)||'home';if(nam
 /* where Continue leads: the last screen, or the next lesson when that one is finished */
 const nextOpen=()=>{for(let n=1;n<=LAST+1;n++){const l=(S.l+n)%(LAST+1);if(!S.stars[l])return l}return -1};
 function resume(){
- let l=S.l,i=S.i,v='hear';
+ let l=S.l,i=S.i,v='';
  if(S.stars[l]&&i===LESSONS[l].letters.length-1){l=Math.max(0,nextOpen());i=0}
- else try{const p=parse(localStorage.getItem(PLACE)||'');if(STEP[p.v]&&p.l===l&&p.i===i)v=p.v}catch(e){}
- return{l,i,v}}
+ else try{const p=parse(localStorage.getItem(PLACE)||'');if(STEP[p.v]&&p.l===l&&(p.i===i||LESSONS[l].signs))v=p.v}catch(e){}
+ return{l,i,v:v||steps(l,i)[0]}}
 function home(){
  const to=resume(),now=to.l,n=Object.keys(S.stars).length,all=n>LAST;
- $('cont').innerHTML=(all?'Practise again':Object.keys(S.seen).length?'Continue':'Start')+`<small>Lesson ${now+1}, letter <span lang="hi">${LESSONS[now].letters[to.i][0]}</span></small>`;
+ $('cont').innerHTML=(all?'Practise again':Object.keys(S.seen).length?'Continue':'Start')+`<small>Lesson ${now+1}, ${LESSONS[now].signs?'vowel signs':`letter <span lang="hi">${LESSONS[now].letters[to.i][0]}</span>`}</small>`;
+ $('count').innerHTML=n?`${STAR}${n} of ${LAST+1} stars`:'';
  $('map').innerHTML=LESSONS.map((l,n)=>`<button class="peg${n===now?' now':''}" data-l="${n}" aria-label="Lesson ${n+1}, ${l.name}${S.stars[n]?', star earned':''}${n===now?', next':''}"><span class="cloth" lang="hi">${l.letters[0][0]}${S.stars[n]?STAR:''}</span>${n+1}. ${l.name}</button>`).join('')
-  +`<div class="peg end"><span class="cloth"><i>${n}/${LAST+1}</i></span>${n===1?'star':'stars'}</div><svg class="rope" aria-hidden="true"><path/></svg>`;
+  +`<svg class="rope" aria-hidden="true"><path/></svg>`;
  hang()}
 /* the line snakes: left to right, then back */
 function hang(){
@@ -349,23 +426,24 @@ function hang(){
 /* the letters on the line, the three dots, Back and Next */
 function bars(){
  const v=at.v,l=at.l,i=at.i,quiz=v==='quiz',N=L().length;
- $('line').innerHTML=L().map((r,n)=>`<button lang="hi" data-i="${n}" class="${S.traced[r[0]]?'did':''}" aria-label="${r[0]}, ${r[1]}${S.traced[r[0]]?', traced':''}" ${!quiz&&n===i?'aria-current="true"':''}>${r[0]}</button>`).join('');
+ const sg=LESSONS[l].signs,ST=steps(l,i);
+ $('line').innerHTML=sg?'<span class="tag">Vowel signs</span>':L().map((r,n)=>`<button lang="hi" data-i="${n}" class="${S.traced[r[0]]?'did':''}" aria-label="${r[0]}, ${r[1]}${S.traced[r[0]]?', traced':''}" ${!quiz&&n===i?'aria-current="true"':''}>${r[0]}</button>`).join('');
  if(quiz)return;
- const k=STEPS.indexOf(v);
- $('dots').innerHTML=STEPS.map((s,n)=>`<i class="${n<=k?'on':''}"></i>`).join('')+`<br>${STEP[v]}, ${k+1} of 3`;
+ const k=ST.indexOf(v),end=k===ST.length-1;
+ $('dots').innerHTML=ST.map((s,n)=>`<i class="${n<=k?'on':''}"></i>`).join('')+`<br>${STEP[v]}, ${k+1} of ${ST.length}`;
  const skip=v==='trace'&&!S.traced[cur()[0]];
- next(skip?'Skip':v==='words'?(i<N-1?`Next: <span lang="hi">${L()[i+1][0]}</span>`:'Play the quiz'):'Next',!skip)}
+ next(skip?'Skip':end?(i<N-1&&!sg?`Next: <span lang="hi">${L()[i+1][0]}</span>`:'Play the quiz'):'Next',!skip)}
 function next(html,on){$('next').innerHTML=html;$('next').className=on?'btn go':'btn';$('next').style.visibility=html?'visible':'hidden'}
 $('next').onclick=()=>{
- const{v,l,i}=at;if(v==='quiz')return quizNext();
- go(v==='hear'?spotName(l,i,'trace'):v==='trace'?spotName(l,i,'words'):i<L().length-1?spotName(l,i+1,'hear'):`lesson-${l+1}-quiz`)};
-$('back').onclick=()=>{const{v,l,i}=at;
- go(v==='quiz'?spotName(l,L().length-1,'words'):v==='words'?spotName(l,i,'trace'):v==='trace'?spotName(l,i,'hear'):i?spotName(l,i-1,'words'):'home')};
+ const{v,l,i}=at;if(v==='quiz')return quizNext();const st=steps(l,i),k=st.indexOf(v)+1;
+ go(k<st.length?spotName(l,i,st[k]):i<L().length-1&&!LESSONS[l].signs?spotName(l,i+1,'hear'):`lesson-${l+1}-quiz`)};
+$('back').onclick=()=>{const{v,l,i}=at,k=steps(l,i).indexOf(v);
+ go(v==='quiz'?spotName(l,L().length-1,lastStep(l,L().length-1)):k?spotName(l,i,steps(l,i)[k-1]):i?spotName(l,i-1,lastStep(l,i-1)):'home')};
 
 function hear(){const r=cur();
  $('big').innerHTML=`<span class="big" lang="hi">${r[0]}</span><span class="rom">${r[1]}</span><span>${r[2]}</span>${SPK}`;
- $('w1').innerHTML=`<span class="pic" aria-hidden="true">${r[6]}</span><span><b class="hw" lang="hi">${r[3]}</b>${r[4]}, ${r[5]}</span>${SPK}`;
- $('tip').textContent=LESSONS[at.l].tip;play('l')}
+ $('w1').innerHTML=`<span class="pic" aria-hidden="true">${r[6]}</span><span><b class="hw">${ink(r[3])}</b>${r[4]}, ${r[5]}</span>${SPK}`;
+ $('tip').textContent=LESSONS[at.l].tip+(signsIn(r[3]).some(k=>!met(k))?' A pale piece of a word is a vowel sign you’ll learn soon.':'');play('l')}
 $('big').onclick=()=>play('l');
 $('w1').onclick=()=>play('w');
 
@@ -389,15 +467,68 @@ function boot(){
 
 function words(){const r=cur(),ws=[[r[3],r[4],r[5],r[6],r[7]]].concat(r[8]),dot=ws.some(w=>w[4]===2);
  $('wh').innerHTML=`Five words ${ws.some(w=>w[4])?'with':'that start with'} <span lang="hi">${r[0]}</span>${dot?' as a dot':''}`;
- $('words').innerHTML=ws.map((w,n)=>`<button class="card" data-n="${n}"><span class="pic" aria-hidden="true">${w[3]}</span><span><b class="hw" lang="hi">${w[0]}</b>${w[1]}<br>${w[2]}</span>${SPK}</button>`).join('')}
+ $('words').innerHTML=ws.map((w,n)=>`<button class="card" data-n="${n}"><span class="pic" aria-hidden="true">${w[3]}</span><span><b class="hw">${ink(w[0])}</b>${w[1]}<br>${w[2]}</span>${SPK}</button>`).join('');
+ $('wparts').innerHTML='<p>Tap a word to hear it and see its parts.</p>'}
 $('words').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  for(const x of $('words').children)x.classList.remove('on');b.classList.add('on','heard');
- const n=+b.dataset.n;play('w'+(n?n+1:''))};
+ const n=+b.dataset.n,r=cur();showParts('wparts',n?r[8][n-1][0]:r[3]);play('w'+(n?n+1:''))};
+
+/* a vowel's sign */
+let joined=[];
+function sign(){const r=cur(),k=signAt(r),x=SIGNS[k],none=k<0,snd=n=>kaClip(n)?SPK:'';
+ if(!none){S.seen[x.s]=1;save()}
+ $('sh').innerHTML=none?`<span lang="hi">${r[0]}</span> has no sign`:`The sign for <span lang="hi">${r[0]}</span>`;
+ joined=none?[0]:[0,k+1];
+ $('join').innerHTML=none?`<button class="card lit" data-k="0">${ink('क')}<b class="rom">ka</b>${snd(0)}</button>`
+  :`<button class="card lit" data-k="0">${ink('क')}<b class="rom">ka</b>${snd(0)}</button>+<div class="card bare">${ink(x.s)}<span lang="hi" class="rom">${r[0]}</span></div>=<button class="card" data-k="${k+1}">${ink('क'+x.s)}<b class="rom">${x.say}</b>${snd(k+1)}</button>`;
+ $('sabout').innerHTML=none?`It is already inside every plain letter, so <span lang="hi">क</span> says “ka”. When a sign joins the letter, this “a” goes away.`
+  :`When <span lang="hi">${r[0]}</span> joins <span lang="hi">क</span>, ${k===10?'only the dot stays':k===11?'only the two dots stay':'it changes into this small sign'}. ${x.how}`;
+ const e=FOUND[none?'नमक':x.eg];$('sword').hidden=!e;
+ if(e)$('sword').innerHTML=`<span class="pic" aria-hidden="true">${e.w[3]}</span><span><b class="hw">${ink(e.w[0])}</b>${e.w[1]}, ${e.w[2]}</span>${SPK}`}
+$('join').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.k;sayKa(n);
+ for(const x of $('join').children)x.classList.remove('lit');
+ const o=joined.length>1&&!n&&$('join').lastElementChild;(o||b).classList.add('lit')};
+$('sword').onclick=()=>{const k=signAt(cur());speak(FOUND[k<0?'नमक':SIGNS[k].eg].c)};
+
+/* the sign lesson: join signs to क, read words, then the quiz */
+let on=0;
+function build(){on=0;$('bh').innerHTML='Tap a sign to join it to <span lang="hi">क</span>';
+ $('signs').innerHTML=SIGNS.map((x,k)=>`<button data-k="${k+1}" aria-pressed="false" aria-label="sign for ${x.v}" class="${S.seen['क'+x.s]?'did':''}">${ink(x.s)}</button>`).join('');
+ $('bnote').innerHTML='Say each one aloud.';see()}
+function see(){const x=SIGNS[on-1];
+ $('bsee').innerHTML=`${ink('क'+(x?x.s:''))}<b class="rom">${x?x.say:'ka'}</b>${x?`<span><span lang="hi">क</span> with <span lang="hi">${x.v}</span></span>`:'<span>plain letter</span>'}${kaClip(on)?SPK:''}`;
+ $('bsee').className='card'}
+$('signs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.k;on=on===n?0:n;
+ for(const x of $('signs').children)x.setAttribute('aria-pressed',+x.dataset.k===on);
+ if(on){S.seen['क'+SIGNS[on-1].s]=1;save();b.className='did'}
+ $('bnote').textContent=on?SIGNS[on-1].how:'Say each one aloud.';see();void $('bsee').offsetWidth;$('bsee').className='card pop';sayKa(on)};
+$('bsee').onclick=()=>sayKa(on);
+function read(){const a=mix(READ).slice(0,5);
+ $('rwords').innerHTML=a.map(w=>`<button class="card hid" data-w="${w}"><span class="pic" aria-hidden="true">❔</span><span><b class="hw">${ink(w)}</b><span>Tap to check</span></span>${SPK}</button>`).join('');
+ $('rparts').innerHTML='<p>Say the parts one by one, then join them.</p>'}
+$('rwords').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=FOUND[b.dataset.w];
+ for(const x of $('rwords').children)x.classList.remove('on');b.classList.remove('hid');b.classList.add('on','heard');
+ b.querySelector('.pic').textContent=f.w[3];b.querySelector('.hw').nextElementSibling.innerHTML=`${f.w[1]}<br>${f.w[2]}`;
+ showParts('rparts',f.w[0]);speak(f.c)};
 
 /* quiz: each letter once, by its sound or by a picture word */
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function startQuiz(){Q={order:mix(L().map((_,i)=>i)),at:0,right:0};bars();ask()}
+function startQuiz(){const g=!!LESSONS[at.l].signs; /* the sign quiz leaves out the two dot signs */
+ Q={order:mix(L().map((_,i)=>i).slice(0,g?10:99)),at:0,right:0,signs:g};Q.need=Q.order.length-(g?2:1);bars();ask()}
+/* which joined letter do you hear, or which one has the sign for this vowel? */
+function askSign(){const n=Q.order[Q.at],x=SIGNS[n];Q.sound=!!KA_SOUNDS&&Q.at%2===0;Q.tried=Q.ok=false;
+ $('qh').textContent=`Question ${Q.at+1} of ${Q.order.length}`;
+ $('qpic').className='pic';$('qpic').innerHTML=Q.sound?SPK:`<span lang="hi">${x.v}</span>`;$('qpic').setAttribute('aria-label','Hear it again');
+ $('qt').innerHTML=Q.sound?`Which one says “${x.say}”? Tap the speaker to hear it again.`:`Which one has the sign for <span lang="hi">${x.v}</span>?`;
+ const pair=[8,2,1,4,3,1,7,6,9,8][n],o=mix([n,pair].concat(mix([0,1,2,3,4,5,6,7,8,9].filter(i=>i!==n&&i!==pair)).slice(0,2)));
+ $('opts').innerHTML=o.map(i=>`<button data-o="${i}" aria-label="${L()[i][0]}" lang="hi">${L()[i][0]}</button>`).join('');
+ $('opts').style.gridTemplateColumns=`repeat(4,minmax(0,1fr))`;$('opts').hidden=false;
+ $('msg').textContent='';count();next('');qSound()}
+function qSound(){const n=Q.order[Q.at];
+ if(!Q.signs)return sound(clip(at.l,n,Q.sound?'l':'w'));
+ if(Q.sound)sayKa(n+1);else sound(clip(HOME[n][0],HOME[n][1],'l'))}
 function ask(){
+ if(Q.signs)return askSign();
  const n=Q.order[Q.at],r=L()[n];Q.sound=Q.at%2===0||r[7]===2;Q.tried=Q.ok=false;
  $('qh').textContent=`Question ${Q.at+1} of ${L().length}`;
  $('qpic').className='pic';$('qpic').innerHTML=Q.sound?SPK:r[6];$('qpic').setAttribute('aria-label','Hear it again');
@@ -406,21 +537,23 @@ function ask(){
  const twin={'श':'ष','ष':'श'}[r[0]],o=mix([n,...mix(L().map((_,i)=>i).filter(i=>i!==n&&L()[i][0]!==twin&&(Q.sound||!r[3].includes(L()[i][0])))).slice(0,3)]);
  $('opts').innerHTML=o.map(i=>`<button lang="hi" data-o="${i}">${L()[i][0]}</button>`).join('');
  $('opts').style.gridTemplateColumns=`repeat(${o.length},minmax(0,1fr))`;$('opts').hidden=false;
- $('msg').textContent='';count();next('');sound(clip(at.l,n,Q.sound?'l':'w'))}
-function count(){$('dots').innerHTML=Q.order.map((_,n)=>`<i class="${n<Q.at||n===Q.at&&Q.ok?'on':''}"></i>`).join('')+'<br>Quiz'}
+ $('msg').textContent='';count();next('');qSound()}
+function count(){if(Q.signs){$('dots').innerHTML=`${Q.at+1} of ${Q.order.length}<br>Quiz`;return}$('dots').innerHTML=Q.order.map((_,n)=>`<i class="${n<Q.at||n===Q.at&&Q.ok?'on':''}"></i>`).join('')+'<br>Quiz'}
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||Q.ok)return;const n=Q.order[Q.at],o=+b.dataset.o,r=L();
- if(o===n){Q.ok=true;if(!Q.tried)Q.right++;S.tricky[r[n][0]]=Q.tried?Date.now():-Date.now();save();b.className='yes';$('msg').textContent=`Yes! ${r[n][0]} as in ${r[n][3]}, ${r[n][5]}.`;
-  sound(clip(at.l,n,'w'));count();next(Q.at<r.length-1?'Next':'Finish',true);$('next').focus({preventScroll:true})}
- else if(b.className!=='no'){Q.tried=true;b.className='no';$('msg').textContent=`That one is ${r[o][0]}, “${r[o][1]}”. Try again.`;sound(clip(at.l,o,'l'))}};
-$('qpic').onclick=()=>{if(!Q.end)sound(clip(at.l,Q.order[Q.at],Q.sound?'l':'w'))};
+ if(o===n){Q.ok=true;if(!Q.tried)Q.right++;S.tricky[r[n][0]]=Q.tried?Date.now():-Date.now();save();b.className='yes';
+  if(Q.signs){b.innerHTML=ink(r[n][0]);$('msg').innerHTML=`Yes! ${ink(r[n][0])} is <span lang="hi">क</span> with the sign for <span lang="hi">${SIGNS[n].v}</span>.`;sayKa(n+1)}
+  else{$('msg').textContent=`Yes! ${r[n][0]} as in ${r[n][3]}, ${r[n][5]}.`;sound(clip(at.l,n,'w'))}
+  count();next(Q.at<Q.order.length-1?'Next':'Finish',true);$('next').focus({preventScroll:true})}
+ else if(b.className!=='no'){Q.tried=true;b.className='no';$('msg').textContent=`That one is ${r[o][0]}, “${r[o][1]}”. Try again.`;if(Q.signs)sayKa(o+1);else sound(clip(at.l,o,'l'))}};
+$('qpic').onclick=()=>{if(!Q.end)qSound()};
 function quizNext(){
  if(Q.end)return Q.pass?go('home'):startQuiz();
- const N=L().length;if(++Q.at<N)return ask();
- hush();Q.end=true;Q.pass=Q.right>=N-1;if(Q.pass){S.stars[at.l]=1;save()}
+ const N=Q.order.length;if(++Q.at<N)return ask();
+ hush();Q.end=true;Q.pass=Q.right>=Q.need;if(Q.pass){S.stars[at.l]=1;save()}
  $('qh').textContent=Q.pass?'You earned a star!':'Good try!';
  $('qpic').className='pic won';$('qpic').innerHTML=Q.pass?STAR:'💪';$('qpic').setAttribute('aria-label',Q.pass?'A star':'Good try');
- $('qt').textContent=`You got ${Q.right} of ${N} right on the first try.`+(Q.pass?'':` Get ${N-1} to earn the star.`);
- $('opts').hidden=true;$('msg').textContent=Q.pass?(Object.keys(S.stars).length>LAST?'You know every letter. ':'')+'शाबाश! (shaa-baash) Well done!':'';
+ $('qt').textContent=`You got ${Q.right} of ${N} right on the first try.`+(Q.pass?'':` Get ${Q.need} to earn the star.`);
+ $('opts').hidden=true;$('msg').textContent=Q.pass?(Object.keys(S.stars).length>LAST?'You know every letter and every sign. ':'')+'शाबाश! (shaa-baash) Well done!':'';
  next(Q.pass?'To the lessons':'Try again',true);$('qh').focus({preventScroll:true})}
 
 function letters(){$('chart').innerHTML=LESSONS.map((l,a)=>`<section><h2>${a+1}. ${l.name}${S.stars[a]?STAR:''}</h2>${l.letters.map((r,b)=>`<button lang="hi" data-to="${spotName(a,b,'hear')}">${r[0]}<small>${r[1]}</small></button>`).join('')}</section>`).join('')}
